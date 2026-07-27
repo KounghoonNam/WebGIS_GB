@@ -1521,11 +1521,11 @@
             </div>
 
             <div id="buffer-selected-site" class="buffer-site-card">
-                지도에서 ‘경상북도 인명피해 우려지역(415)’ 지점을 클릭하세요. 기본 500m 버퍼가 자동 생성됩니다.
+                지도에서 ‘경상북도 인명피해 우려지역(467)’ 지점을 클릭하세요. 기본 500m 버퍼가 자동 생성됩니다.
             </div>
 
             <button id="buffer-show-points-button" class="primary-button" type="button" style="width:100%;margin-top:7px;">
-                인명피해 우려지역 415개 지점 표시
+                인명피해 우려지역 467개 지점 표시
             </button>
 
             <div class="buffer-radius-presets" aria-label="버퍼 반경 선택">
@@ -2175,7 +2175,7 @@
                 "경상북도 시군구 경계",
                 "경상북도 읍면동 경계",
                 "경상북도 소유역 경계(2,201)",
-                "경상북도 인명피해 우려지역(415)",
+                "경상북도 인명피해 우려지역(467)",
                 "인명피해 자동 분석 버퍼"
             ];
 
@@ -3324,7 +3324,7 @@
                         </div>
                         <div class="buffer-result-grid">
                             ${bufferResultCard("버퍼 면적", formatAreaValue(bufferAreaM2), `둘레 ${formatDistanceValue(2 * Math.PI * activeHumanBufferRadiusM)}`)}
-                            ${bufferResultCard("우려지역 지점", `${humanCount.toLocaleString("ko-KR")}개`, "선택 지점을 포함한 415개 지점 기준")}
+                            ${bufferResultCard("우려지역 지점", `${humanCount.toLocaleString("ko-KR")}개`, "선택 지점을 포함한 467개 지점 기준")}
                             ${bufferResultCard("인구", populationText, socioeconomic.hasPopulation ? `교차 자료 ${socioeconomic.matchedFeatures.toLocaleString("ko-KR")}개` : "센서스 인구 속성 필요")}
                             ${bufferResultCard("건물", buildingText, socioeconomic.buildingFootprintM2 > 0 ? `교차 건축면적 ${formatAreaValue(socioeconomic.buildingFootprintM2)}` : "건물 수 또는 건축물 GeoJSON 필요")}
                             ${bufferResultCard("토석류 RedZone", redText, red.available ? "버퍼 내부 교차 구간 수·길이" : "토석류 자동 로드 여부 확인")}
@@ -3373,7 +3373,7 @@
                 const active = typeof humanDamageLayer !== "undefined" && map.hasLayer(humanDamageLayer);
                 bufferShowPointsButton.textContent = active
                     ? "인명피해 우려지역 지점 숨기기"
-                    : "인명피해 우려지역 415개 지점 표시";
+                    : "인명피해 우려지역 467개 지점 표시";
             }
 
             bufferShowPointsButton.addEventListener("click", () => {
@@ -3460,7 +3460,7 @@
                 }
                 selectedHumanDamageMarker = null;
                 bufferSelectedSite.classList.remove("active");
-                bufferSelectedSite.textContent = "지도에서 ‘경상북도 인명피해 우려지역(415)’ 지점을 클릭하세요. 기본 500m 버퍼가 자동 생성됩니다.";
+                bufferSelectedSite.textContent = "지도에서 ‘경상북도 인명피해 우려지역(467)’ 지점을 클릭하세요. 기본 500m 버퍼가 자동 생성됩니다.";
                 bufferAnalysisResults.innerHTML = '<div class="buffer-result-summary">분석 지점을 선택하면 버퍼 통계가 표시됩니다.</div>';
                 bufferRerunButton.disabled = true;
                 bufferClearButton.disabled = true;
@@ -3495,7 +3495,7 @@
             });
 
             /*
-             * 경상북도 인명피해 우려지역 415개 지점
+             * 경상북도 인명피해 우려지역 467개 지점
              * 기본값은 OFF이며 레이어 버튼에서 켜고 끌 수 있습니다.
              */
             const humanDamageRenderer = L.canvas({
@@ -3623,11 +3623,11 @@
              */
             layerControl.addOverlay(
                 humanDamageLayer,
-                "경상북도 인명피해 우려지역(415)"
+                "경상북도 인명피해 우려지역(467)"
             );
             registerManagedLayer(
                 "humanDamage",
-                "경상북도 인명피해 우려지역(415)",
+                "경상북도 인명피해 우려지역(467)",
                 "analysis",
                 () => map.hasLayer(humanDamageLayer),
                 active => active ? map.addLayer(humanDamageLayer) : map.removeLayer(humanDamageLayer)
@@ -3656,7 +3656,7 @@
                             ? data.features
                             : [];
 
-                    const expectedCount = 415;
+                    const expectedCount = 467;
 
                     if (
                         features.length
