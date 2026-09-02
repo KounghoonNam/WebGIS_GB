@@ -242,7 +242,7 @@
         #address-input,
         #latitude-input,
         #longitude-input,
-        #debris-sigungu-select {
+
             min-width: 0;
             padding: 8px 9px;
             border: 1px solid #b8c2cc;
@@ -377,7 +377,6 @@
             font-weight: 700;
         }
 
-        #debris-sigungu-select {
             width: 100%;
             margin-top: 5px;
         }
@@ -1239,7 +1238,7 @@
     <header id="header">
         <div>
             <h1>경상북도 산사태 위험 통합 WebGIS</h1>
-            <p>TRIGRS 사면안전율 · 산사태 취약성 · 토석류 위험구간</p>
+            <p>TRIGRS 사면안전율 · 산사태 취약성 · 인명피해 우려지역 · 인구 노출</p>
         </div>
 
         <div class="header-controls">
@@ -1468,94 +1467,43 @@
             </div>
         </div>
 
-        <div class="layer-section">
-            <div class="layer-title-row">
-                <label class="layer-check-label">
-                    <input id="debris-enabled" type="checkbox">
-                    토석류 위험구간
-                </label>
-            </div>
-
-            <select id="debris-sigungu-select" disabled>
-                <option value="">시군구 목록을 불러오는 중...</option>
-            </select>
-
-            <div class="inline-checks">
-                <label>
-                    <input id="debris-red-enabled" type="checkbox" checked>
-                    RedZone
-                </label>
-                <label>
-                    <input id="debris-yellow-enabled" type="checkbox" checked>
-                    YellowZone
-                </label>
-            </div>
-
-            <div class="opacity-row">
-                <span>선 투명도</span>
-                <input id="debris-opacity" type="range" min="10" max="100" step="5" value="90">
-                <span id="debris-opacity-value">90%</span>
-            </div>
-
-            <div class="button-row">
-                <button id="debris-load-button" class="primary-button" type="button" disabled>
-                    선택지역 불러오기
-                </button>
-                <button id="debris-clear-button" class="secondary-button" type="button" disabled>
-                    제거
-                </button>
-            </div>
-
-            <div class="help-text">
-                대용량 자료이므로 선택한 시군구 한 곳만 불러옵니다.
-            </div>
-        </div>
-
         <div id="layer-status">
             분석 레이어를 준비하는 중입니다.
         </div>
 
         <div id="human-buffer-section" class="layer-section">
             <div class="layer-title-row">
-                <div class="measure-subtitle" style="margin:0;">인명피해 우려지역 자동 버퍼 분석</div>
+                <div class="measure-subtitle" style="margin:0;">인명피해 우려지역 정사각형 분석</div>
             </div>
 
             <div id="buffer-selected-site" class="buffer-site-card">
-                지도에서 ‘경상북도 인명피해 우려지역(467)’ 지점을 클릭하세요. 기본 500m 버퍼가 자동 생성됩니다.
+                지도에서 ‘경상북도 인명피해 우려지역(467)’ 지점을 클릭하세요. 중심점을 기준으로 1 km² 정사각형 분석영역이 생성됩니다.
             </div>
 
             <button id="buffer-show-points-button" class="primary-button" type="button" style="width:100%;margin-top:7px;">
                 인명피해 우려지역 467개 지점 표시
             </button>
 
-            <div class="buffer-radius-presets" aria-label="버퍼 반경 선택">
-                <button class="buffer-radius-button" type="button" data-buffer-radius-m="100">100m</button>
-                <button class="buffer-radius-button" type="button" data-buffer-radius-m="300">300m</button>
-                <button class="buffer-radius-button active" type="button" data-buffer-radius-m="500">500m</button>
-                <button class="buffer-radius-button" type="button" data-buffer-radius-m="1000">1km</button>
+            <div class="buffer-radius-presets" aria-label="정사각형 분석면적 선택">
+                <button class="buffer-radius-button" type="button" data-square-area-km2="0.5">0.5 km²</button>
+                <button class="buffer-radius-button active" type="button" data-square-area-km2="1">1 km²</button>
+                <button class="buffer-radius-button" type="button" data-square-area-km2="2">2 km²</button>
+                <button class="buffer-radius-button" type="button" data-square-area-km2="4">4 km²</button>
             </div>
-
-            <div class="buffer-custom-row">
-                <input id="buffer-custom-radius-input" type="number" min="10" step="10" value="500" aria-label="사용자 버퍼 반경">
-                <select id="buffer-custom-radius-unit" aria-label="버퍼 거리 단위">
-                    <option value="m">m</option>
-                    <option value="km">km</option>
-                </select>
-                <button id="buffer-apply-button" class="primary-button" type="button">적용</button>
-            </div>
-
-            <label class="buffer-option-label">
-                <input id="buffer-auto-load-debris" type="checkbox" checked>
-                <span>선택 지점의 시군구 토석류 자료를 자동으로 불러와 RedZone·YellowZone 길이를 분석</span>
-            </label>
 
             <div class="buffer-action-row">
                 <button id="buffer-rerun-button" class="secondary-button" type="button" disabled>다시 분석</button>
-                <button id="buffer-clear-button" class="secondary-button" type="button" disabled>버퍼 제거</button>
+                <button id="buffer-clear-button" class="secondary-button" type="button" disabled>분석영역 제거</button>
+            </div>
+
+            <div style="display:none;">
+                <input id="buffer-custom-radius-input" type="number" value="1">
+                <select id="buffer-custom-radius-unit"><option value="km">km</option></select>
+                <button id="buffer-apply-button" type="button">적용</button>
             </div>
 
             <div id="buffer-analysis-results">
-                <div class="buffer-result-summary">분석 지점을 선택하면 버퍼 면적, 인명피해 우려지역, 인구, 건물, 토석류, 소유역 및 TRIGRS 위험면적을 표시합니다.</div>
+                <div class="buffer-result-summary">분석 지점을 선택하면 정사각형 분석면적, 인명피해 우려지역, 인구, 건물, 소유역 및 TRIGRS 위험면적을 표시합니다.</div>
             </div>
 
             <div id="buffer-data-status" class="buffer-data-status">
@@ -1644,18 +1592,13 @@
         </div>
 
         <div id="legend-human-buffer" class="legend-section">
-            <div class="legend-title">인명피해 우려지역 분석 버퍼</div>
+            <div class="legend-title">인명피해 우려지역 정사각형 분석영역</div>
             <div class="legend-row">
-                <span class="legend-color" style="background:rgba(239,68,68,0.16);border:2px solid #b91c1c;border-radius:50%;"></span>
-                <span>선택 지점 중심 자동 분석 반경</span>
+                <span class="legend-color" style="background:rgba(239,68,68,0.16);border:2px solid #b91c1c;"></span>
+                <span>선택 지점 중심 0.5·1·2·4 km² 분석영역</span>
             </div>
         </div>
 
-        <div id="legend-debris" class="legend-section">
-            <div class="legend-title">토석류 위험구간</div>
-            <div class="legend-row"><span class="line-sample" style="border-top-width:4px;border-top-color:#d7191c"></span><span>RedZone</span></div>
-            <div class="legend-row"><span class="line-sample" style="border-top-width:4px;border-top-color:#f6c945"></span><span>YellowZone</span></div>
-        </div>
     </section>
 
 
@@ -1668,7 +1611,7 @@
     <script>
         "use strict";
 
-        const APP_VERSION = "20260716-22";
+        const APP_VERSION = "20260902-square-analysis";
 
         const leafletSources = [
             "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",
@@ -1742,14 +1685,6 @@
             const susceptibilityEnabled = document.getElementById("susceptibility-enabled");
             const susceptibilityOpacity = document.getElementById("susceptibility-opacity");
             const susceptibilityOpacityValue = document.getElementById("susceptibility-opacity-value");
-            const debrisEnabled = document.getElementById("debris-enabled");
-            const debrisSelect = document.getElementById("debris-sigungu-select");
-            const debrisRedEnabled = document.getElementById("debris-red-enabled");
-            const debrisYellowEnabled = document.getElementById("debris-yellow-enabled");
-            const debrisOpacity = document.getElementById("debris-opacity");
-            const debrisOpacityValue = document.getElementById("debris-opacity-value");
-            const debrisLoadButton = document.getElementById("debris-load-button");
-            const debrisClearButton = document.getElementById("debris-clear-button");
             const layerStatus = document.getElementById("layer-status");
             const searchMessage = document.getElementById("search-message");
             const searchPanel = document.getElementById("search-panel");
@@ -1817,10 +1752,9 @@
             const bufferApplyButton = document.getElementById("buffer-apply-button");
             const bufferRerunButton = document.getElementById("buffer-rerun-button");
             const bufferClearButton = document.getElementById("buffer-clear-button");
-            const bufferAutoLoadDebris = document.getElementById("buffer-auto-load-debris");
             const bufferAnalysisResults = document.getElementById("buffer-analysis-results");
             const bufferDataStatus = document.getElementById("buffer-data-status");
-            const bufferRadiusButtons = [...document.querySelectorAll("[data-buffer-radius-m]")];
+            const bufferRadiusButtons = [...document.querySelectorAll("[data-square-area-km2]")];
 
             /*
              * PC에서는 분석 레이어와 범례를 하나의 오른쪽 세로 스택으로 묶습니다.
@@ -2096,7 +2030,6 @@
                 ["watershedPane", 455, "auto"],
                 ["sigunguPane", 480, "auto"],
                 ["emdPane", 490, "auto"],
-                ["debrisPane", 540, "auto"],
                 ["humanDamagePane", 560, "auto"],
                 ["bufferAnalysisPane", 575, "auto"],
                 ["measurementPane", 590, "auto"]
@@ -2141,7 +2074,7 @@
             /*
              * 배경지도 없이 분석 레이어만 표시하는 빈 베이스 레이어입니다.
              * 선택하면 VWorld·OpenStreetMap 타일만 제거되고,
-             * 행정경계·TRIGRS·토석류·측정 도형은 그대로 유지됩니다.
+             * 행정경계·TRIGRS·측정 도형은 그대로 유지됩니다.
              */
             const noBaseLayer = L.layerGroup();
 
@@ -2176,7 +2109,7 @@
                 "경상북도 읍면동 경계",
                 "경상북도 소유역 경계(2,201)",
                 "경상북도 인명피해 우려지역(467)",
-                "인명피해 자동 분석 버퍼"
+                "인명피해 정사각형 분석영역"
             ];
 
             function reorderLeafletOverlayControl() {
@@ -2264,7 +2197,6 @@
                     "humanDamage",
                     "trigrs",
                     "susceptibility",
-                    "debris",
                     "humanBuffer"
                 ];
                 const managedLayerOrderIndex = new Map(
@@ -2663,28 +2595,27 @@
             );
 
             /*
-             * 인명피해 우려지역 자동 버퍼 분석
-             * - 지점 클릭 시 기본 500m 버퍼 생성
-             * - 인명피해 지점, 토석류, 소유역은 현재 웹 레이어에서 즉시 분석
+             * 인명피해 우려지역 정사각형 분석
+             * - 지점 클릭 시 중심점을 기준으로 1 km² 정사각형 분석영역 생성
              * - 인구·건물·TRIGRS 통계는 data/buffer_analysis 자료가 있을 때 자동 분석
              */
             const humanBufferLayerGroup = L.layerGroup().addTo(map);
             let selectedHumanDamageFeature = null;
             let selectedHumanDamageLatLng = null;
             let selectedHumanDamageMarker = null;
-            let activeHumanBufferRadiusM = 500;
-            let activeHumanBufferFeature = null;
+            let activeHumanSquareAreaKm2 = 1.0;
+            let activeHumanSquareFeature = null;
             let humanBufferAnalysisToken = 0;
             let bufferDatasetIndexPromise = null;
             const bufferDatasetCache = new Map();
 
             layerControl.addOverlay(
                 humanBufferLayerGroup,
-                "인명피해 자동 분석 버퍼"
+                "인명피해 정사각형 분석영역"
             );
             registerManagedLayer(
                 "humanBuffer",
-                "인명피해 자동 분석 버퍼",
+                "인명피해 정사각형 분석영역",
                 "analysis",
                 () => map.hasLayer(humanBufferLayerGroup),
                 active => {
@@ -2876,7 +2807,6 @@
                     setBufferDataStatus(`${cacheKey} 추가 분석자료 연결 완료 · ${loaded.join(" · ")}`, "success");
                 } else {
                     setBufferDataStatus(
-                        `${cacheKey}의 인구·건물·TRIGRS 벡터 통계자료가 없습니다. 현재 연결된 인명피해·토석류·소유역 자료만 분석합니다.`,
                         "warning"
                     );
                 }
@@ -2900,23 +2830,25 @@
                 return [lon2 * 180 / Math.PI, lat2 * 180 / Math.PI];
             }
 
-            function createBufferFeature(center, radiusM) {
-                if (window.turf) {
-                    return turf.circle(
-                        [center.lng, center.lat],
-                        radiusM / 1000,
-                        { steps: 128, units: "kilometers" }
-                    );
-                }
+            function createSquareFeature(center, areaKm2) {
+                const sideM = Math.sqrt(Number(areaKm2) * 1_000_000);
+                const halfSideM = sideM / 2;
 
-                const coordinates = [];
-                for (let bearing = 0; bearing <= 360; bearing += 3) {
-                    coordinates.push(destinationCoordinate(center, radiusM, bearing));
-                }
+                const north = destinationCoordinate(center, halfSideM, 0);
+                const south = destinationCoordinate(center, halfSideM, 180);
+
+                const nw = destinationCoordinate({ lat: north[1], lng: center.lng }, halfSideM, 270);
+                const ne = destinationCoordinate({ lat: north[1], lng: center.lng }, halfSideM, 90);
+                const sw = destinationCoordinate({ lat: south[1], lng: center.lng }, halfSideM, 270);
+                const se = destinationCoordinate({ lat: south[1], lng: center.lng }, halfSideM, 90);
+
                 return {
                     type: "Feature",
-                    properties: {},
-                    geometry: { type: "Polygon", coordinates: [coordinates] }
+                    properties: { area_km2: Number(areaKm2), side_m: sideM },
+                    geometry: {
+                        type: "Polygon",
+                        coordinates: [[nw, ne, se, sw, nw]]
+                    }
                 };
             }
 
@@ -2955,7 +2887,7 @@
                     if (feature.geometry.type === "Point") {
                         const [lng, lat] = feature.geometry.coordinates;
                         const center = selectedHumanDamageLatLng;
-                        const inside = center && map.distance(center, L.latLng(lat, lng)) <= activeHumanBufferRadiusM;
+                        const inside = center && map.distance(center, L.latLng(lat, lng)) <= activeHumanSquareAreaKm2;
                         return { intersects: inside, fraction: inside ? 1 : 0, areaM2: 0 };
                     }
                     return { intersects: false, fraction: 0, areaM2: 0 };
@@ -2978,7 +2910,7 @@
                     }
                     return { intersects: true, fraction: 1, areaM2: 0 };
                 } catch (error) {
-                    console.warn("버퍼 교차 계산 오류", error);
+                    console.warn("정사각형 분석영역 교차 계산 오류", error);
                     return { intersects: false, fraction: 0, areaM2: 0 };
                 }
             }
@@ -3131,73 +3063,26 @@
                 }
             }
 
-            function lineLengthInsideBuffer(feature, bufferFeature) {
-                if (!window.turf) return 0;
-                let lengthM = 0;
-                flattenLineFeatures(feature).forEach(line => {
-                    try {
-                        if (!turf.booleanIntersects(line, bufferFeature)) return;
-                        const split = turf.lineSplit(line, bufferFeature);
-                        const parts = split.features.length ? split.features : [line];
-                        parts.forEach(part => {
-                            const km = turf.length(part, { units: "kilometers" });
-                            if (!(km > 0)) return;
-                            const midpoint = turf.along(part, km / 2, { units: "kilometers" });
-                            if (turf.booleanPointInPolygon(midpoint, bufferFeature)) {
-                                lengthM += km * 1000;
-                            }
-                        });
-                    } catch (error) {
-                        console.warn("토석류 구간 버퍼 길이 계산 오류", error);
-                    }
-                });
-                return lengthM;
-            }
-
-            function analyzeDebrisLayerInBuffer(layerGroup, bufferFeature) {
-                if (!layerGroup) return { available: false, count: 0, lengthM: 0 };
-                let count = 0;
-                let lengthM = 0;
-                layerGroup.eachLayer(layer => {
-                    const feature = layer.feature || layer.toGeoJSON?.();
-                    if (!feature?.geometry) return;
-                    if (featureOverlap(feature, bufferFeature).intersects) {
-                        count += 1;
-                        lengthM += lineLengthInsideBuffer(feature, bufferFeature);
-                    }
-                });
-                return { available: true, count, lengthM };
-            }
-
-            async function ensureDebrisForHumanSite(properties) {
-                if (!bufferAutoLoadDebris.checked) return false;
-                const sigunguName = properties?.["시군구명"] || properties?.SIGUNGU || "";
-                if (!sigunguName || loadedDebrisName === sigunguName) return Boolean(debrisRedLayer || debrisYellowLayer);
-                const row = debrisIndex.find(item =>
-                    String(item.sigungu_name || "").replaceAll(" ", "")
-                    === String(sigunguName).replaceAll(" ", "")
-                );
-                if (!row) return false;
-                debrisEnabled.checked = true;
-                debrisSelect.value = row.file;
-                await loadSelectedDebris();
-                return loadedDebrisName === sigunguName;
-            }
-
             function drawHumanBuffer() {
                 if (!selectedHumanDamageLatLng) return;
                 if (!map.hasLayer(humanBufferLayerGroup)) {
                     humanBufferLayerGroup.addTo(map);
                 }
+
                 humanBufferLayerGroup.clearLayers();
-                activeHumanBufferFeature = createBufferFeature(
+
+                const areaKm2 = Number(activeHumanSquareAreaKm2);
+                const sideM = Math.sqrt(areaKm2 * 1_000_000);
+                activeHumanSquareFeature = createSquareFeature(
                     selectedHumanDamageLatLng,
-                    activeHumanBufferRadiusM
+                    areaKm2
                 );
 
-                const circle = L.circle(selectedHumanDamageLatLng, {
+                const latLngs = activeHumanSquareFeature.geometry.coordinates[0]
+                    .map(([lng, lat]) => [lat, lng]);
+
+                const square = L.polygon(latLngs, {
                     pane: "bufferAnalysisPane",
-                    radius: activeHumanBufferRadiusM,
                     color: "#b91c1c",
                     weight: 3,
                     opacity: 0.95,
@@ -3206,28 +3091,28 @@
                     dashArray: "8 5",
                     interactive: true
                 });
-                circle.bindPopup(
-                    `<strong>인명피해 우려지역 분석 버퍼</strong><br>`
-                    + `반경: ${formatDistanceValue(activeHumanBufferRadiusM)}<br>`
-                    + `면적: ${formatAreaValue(Math.PI * activeHumanBufferRadiusM ** 2)}`
-                );
-                humanBufferLayerGroup.addLayer(circle);
 
-                const labelPosition = L.latLng(
-                    destinationCoordinate(selectedHumanDamageLatLng, activeHumanBufferRadiusM, 45)[1],
-                    destinationCoordinate(selectedHumanDamageLatLng, activeHumanBufferRadiusM, 45)[0]
+                square.bindPopup(
+                    `<strong>인명피해 우려지역 정사각형 분석영역</strong><br>`
+                    + `면적: ${areaKm2.toLocaleString("ko-KR", { maximumFractionDigits: 1 })} km²<br>`
+                    + `한 변: ${formatDistanceValue(sideM)}`
                 );
-                const label = L.marker(labelPosition, {
-                    pane: "bufferAnalysisPane",
-                    interactive: false,
-                    icon: L.divIcon({
-                        className: "",
-                        html: `<div class="human-buffer-label">반경 ${escapeHtml(formatDistanceValue(activeHumanBufferRadiusM))}</div>`,
-                        iconSize: null,
-                        iconAnchor: [0, 12]
+                humanBufferLayerGroup.addLayer(square);
+
+                const ne = activeHumanSquareFeature.geometry.coordinates[0][1];
+                humanBufferLayerGroup.addLayer(
+                    L.marker([ne[1], ne[0]], {
+                        pane: "bufferAnalysisPane",
+                        interactive: false,
+                        icon: L.divIcon({
+                            className: "",
+                            html: `<div class="human-buffer-label">${escapeHtml(areaKm2.toLocaleString("ko-KR", { maximumFractionDigits: 1 }))} km²</div>`,
+                            iconSize: null,
+                            iconAnchor: [0, 12]
+                        })
                     })
-                });
-                humanBufferLayerGroup.addLayer(label);
+                );
+
                 updateLegendVisibility();
                 renderManagedLayers();
             }
@@ -3257,21 +3142,18 @@
                 drawHumanBuffer();
                 bufferRerunButton.disabled = true;
                 bufferApplyButton.disabled = true;
-                bufferAnalysisResults.innerHTML = '<div class="buffer-result-summary">버퍼 내부 공간자료를 분석하는 중입니다.</div>';
+                bufferAnalysisResults.innerHTML = '<div class="buffer-result-summary">정사각형 분석영역 내부 공간자료를 분석하는 중입니다.</div>';
 
                 const properties = selectedHumanDamageFeature.properties || {};
                 try {
-                    await ensureDebrisForHumanSite(properties);
                     const datasets = await ensureBufferDatasets(properties);
                     if (token !== humanBufferAnalysisToken) return;
 
-                    const bufferFeature = activeHumanBufferFeature;
-                    const bufferAreaM2 = Math.PI * activeHumanBufferRadiusM ** 2;
+                    const bufferFeature = activeHumanSquareFeature;
+                    const bufferAreaM2 = Number(activeHumanSquareAreaKm2) * 1_000_000;
+                    const squareSideM = Math.sqrt(bufferAreaM2);
                     const humanCount = countHumanDamagePointsInBuffer(bufferFeature);
                     const watersheds = analyzeWatershedsInBuffer(bufferFeature);
-                    const red = analyzeDebrisLayerInBuffer(debrisRedLayer, bufferFeature);
-                    const yellow = analyzeDebrisLayerInBuffer(debrisYellowLayer, bufferFeature);
-
                     const combinedStats = datasets.combined
                         ? aggregateSocioeconomicData(datasets.combined, bufferFeature, "combined")
                         : null;
@@ -3320,15 +3202,13 @@
                     bufferAnalysisResults.innerHTML = `
                         <div class="buffer-result-summary">
                             <strong>${escapeHtml(title)}</strong>${region ? ` · ${escapeHtml(region)}` : ""}<br>
-                            중심 ${selectedHumanDamageLatLng.lat.toFixed(7)}, ${selectedHumanDamageLatLng.lng.toFixed(7)} · 반경 ${escapeHtml(formatDistanceValue(activeHumanBufferRadiusM))}
+                            중심 ${selectedHumanDamageLatLng.lat.toFixed(7)}, ${selectedHumanDamageLatLng.lng.toFixed(7)} · 분석면적 ${activeHumanSquareAreaKm2.toLocaleString("ko-KR", { maximumFractionDigits: 1 })} km²
                         </div>
                         <div class="buffer-result-grid">
-                            ${bufferResultCard("버퍼 면적", formatAreaValue(bufferAreaM2), `둘레 ${formatDistanceValue(2 * Math.PI * activeHumanBufferRadiusM)}`)}
+                            ${bufferResultCard("정사각형 분석면적", `${activeHumanSquareAreaKm2.toLocaleString("ko-KR", { maximumFractionDigits: 1 })} km²`, `한 변 ${formatDistanceValue(squareSideM)} · 둘레 ${formatDistanceValue(4 * squareSideM)}`)}
                             ${bufferResultCard("우려지역 지점", `${humanCount.toLocaleString("ko-KR")}개`, "선택 지점을 포함한 467개 지점 기준")}
                             ${bufferResultCard("인구", populationText, socioeconomic.hasPopulation ? `교차 자료 ${socioeconomic.matchedFeatures.toLocaleString("ko-KR")}개` : "센서스 인구 속성 필요")}
                             ${bufferResultCard("건물", buildingText, socioeconomic.buildingFootprintM2 > 0 ? `교차 건축면적 ${formatAreaValue(socioeconomic.buildingFootprintM2)}` : "건물 수 또는 건축물 GeoJSON 필요")}
-                            ${bufferResultCard("토석류 RedZone", redText, red.available ? "버퍼 내부 교차 구간 수·길이" : "토석류 자동 로드 여부 확인")}
-                            ${bufferResultCard("토석류 YellowZone", yellowText, yellow.available ? "버퍼 내부 교차 구간 수·길이" : "토석류 자동 로드 여부 확인")}
                             ${bufferResultCard("교차 소유역", watershedText, watersheds.available && watersheds.ids.length ? `BASIN_ID ${watersheds.ids.slice(0, 5).join(", ")}${watersheds.ids.length > 5 ? " 외" : ""}` : "소유역 레이어를 켜면 계산")}
                             ${bufferResultCard("분석 시나리오", `${scenarios[scenarioSelect.value]?.duration || scenarioSelect.value}시간 / ${scenarios[scenarioSelect.value]?.rainfall || "-"}mm`, "TRIGRS 벡터 자료가 연결된 경우 위험면적 계산")}
                             ${riskHtml}
@@ -3337,16 +3217,16 @@
 
                     if (fitMap) {
                         const bounds = L.latLngBounds(
-                            destinationCoordinate(selectedHumanDamageLatLng, activeHumanBufferRadiusM * 1.15, 225).reverse(),
-                            destinationCoordinate(selectedHumanDamageLatLng, activeHumanBufferRadiusM * 1.15, 45).reverse()
+                            activeHumanSquareFeature.geometry.coordinates[0]
+                                .map(([lng, lat]) => [lat, lng])
                         );
                         map.fitBounds(bounds, { padding: [30, 30], maxZoom: 16 });
                     }
-                    setLayerStatus(`${title} 반경 ${formatDistanceValue(activeHumanBufferRadiusM)} 자동 버퍼 분석을 완료했습니다.`, "success");
+                    setLayerStatus(`${title} 중심 ${activeHumanSquareAreaKm2.toLocaleString("ko-KR", { maximumFractionDigits: 1 })} km² 정사각형 분석을 완료했습니다.`, "success");
                 } catch (error) {
-                    console.error("인명피해 자동 버퍼 분석 실패", error);
+                    console.error("인명피해 정사각형 분석 실패", error);
                     bufferAnalysisResults.innerHTML = `<div class="buffer-result-summary">분석 실패: ${escapeHtml(error.message)}</div>`;
-                    setBufferDataStatus(`버퍼 분석 실패: ${error.message}`, "warning");
+                    setBufferDataStatus(`정사각형 분석 실패: ${error.message}`, "warning");
                 } finally {
                     if (token === humanBufferAnalysisToken) {
                         bufferRerunButton.disabled = false;
@@ -3356,20 +3236,30 @@
                 }
             }
 
-            function setActiveBufferRadius(radiusM, runAnalysis = true) {
-                const value = Number(radiusM);
-                if (!Number.isFinite(value) || value < 10 || value > 50000) {
-                    setBufferDataStatus("버퍼 반경은 10m 이상 50km 이하로 입력해 주세요.", "warning");
+            function setActiveSquareArea(areaKm2, runAnalysis = true) {
+                const value = Number(areaKm2);
+                if (![0.5, 1, 2, 4].includes(value)) {
+                    setBufferDataStatus("분석면적은 0.5, 1, 2 또는 4 km² 중에서 선택해 주세요.", "warning");
                     return;
                 }
-                activeHumanBufferRadiusM = value;
-                bufferCustomRadiusInput.value = value >= 1000 && bufferCustomRadiusUnit.value === "km"
-                    ? String(value / 1000)
-                    : String(Math.round(value * 100) / 100);
-                if (bufferCustomRadiusUnit.value === "m") {
-                    bufferCustomRadiusInput.value = String(Math.round(value * 100) / 100);
+
+                activeHumanSquareAreaKm2 = value;
+                bufferRadiusButtons.forEach(button => {
+                    button.classList.toggle(
+                        "active",
+                        Number(button.dataset.squareAreaKm2) === value
+                    );
+                });
+
+                if (selectedHumanDamageLatLng) {
+                    drawHumanBuffer();
+                    if (runAnalysis) {
+                        runHumanBufferAnalysis({ fitMap: false });
+                    }
                 }
-                function updateBufferShowPointsButton() {
+            }
+
+            function updateBufferShowPointsButton() {
                 const active = typeof humanDamageLayer !== "undefined" && map.hasLayer(humanDamageLayer);
                 bufferShowPointsButton.textContent = active
                     ? "인명피해 우려지역 지점 숨기기"
@@ -3388,18 +3278,6 @@
                 updateBufferShowPointsButton();
                 renderManagedLayers();
             });
-
-            bufferRadiusButtons.forEach(button => {
-                    button.classList.toggle(
-                        "active",
-                        Number(button.dataset.bufferRadiusM) === Math.round(value)
-                    );
-                });
-                if (selectedHumanDamageLatLng) {
-                    drawHumanBuffer();
-                    if (runAnalysis) runHumanBufferAnalysis({ fitMap: false });
-                }
-            }
 
             function selectHumanDamageSite(feature, latlng, markerLayer) {
                 if (selectedHumanDamageMarker && selectedHumanDamageMarker !== markerLayer) {
@@ -3434,7 +3312,7 @@
                 `;
                 bufferRerunButton.disabled = false;
                 bufferClearButton.disabled = false;
-                setActiveBufferRadius(activeHumanBufferRadiusM, false);
+                setActiveSquareArea(activeHumanSquareAreaKm2, false);
                 runHumanBufferAnalysis({ fitMap: true });
 
                 if (isMobileMode()) {
@@ -3445,7 +3323,7 @@
             function clearHumanBufferAnalysis() {
                 humanBufferAnalysisToken += 1;
                 humanBufferLayerGroup.clearLayers();
-                activeHumanBufferFeature = null;
+                activeHumanSquareFeature = null;
                 selectedHumanDamageFeature = null;
                 selectedHumanDamageLatLng = null;
                 if (selectedHumanDamageMarker) {
@@ -3460,8 +3338,8 @@
                 }
                 selectedHumanDamageMarker = null;
                 bufferSelectedSite.classList.remove("active");
-                bufferSelectedSite.textContent = "지도에서 ‘경상북도 인명피해 우려지역(467)’ 지점을 클릭하세요. 기본 500m 버퍼가 자동 생성됩니다.";
-                bufferAnalysisResults.innerHTML = '<div class="buffer-result-summary">분석 지점을 선택하면 버퍼 통계가 표시됩니다.</div>';
+                bufferSelectedSite.textContent = "지도에서 ‘경상북도 인명피해 우려지역(467)’ 지점을 클릭하세요. 중심점을 기준으로 1 km² 정사각형 분석영역이 생성됩니다.";
+                bufferAnalysisResults.innerHTML = '<div class="buffer-result-summary">분석 지점을 선택하면 정사각형 분석영역 통계가 표시됩니다.</div>';
                 bufferRerunButton.disabled = true;
                 bufferClearButton.disabled = true;
                 setBufferDataStatus("인구·건물·TRIGRS 통계는 data/buffer_analysis 자료가 있을 때 자동 계산됩니다.");
@@ -3471,21 +3349,10 @@
 
             bufferRadiusButtons.forEach(button => {
                 button.addEventListener("click", () => {
-                    bufferCustomRadiusUnit.value = "m";
-                    setActiveBufferRadius(Number(button.dataset.bufferRadiusM), true);
+                    setActiveSquareArea(Number(button.dataset.squareAreaKm2), true);
                 });
             });
 
-            bufferApplyButton.addEventListener("click", () => {
-                const scale = bufferCustomRadiusUnit.value === "km" ? 1000 : 1;
-                setActiveBufferRadius(Number(bufferCustomRadiusInput.value) * scale, true);
-            });
-            bufferCustomRadiusInput.addEventListener("keydown", event => {
-                if (event.key === "Enter") {
-                    event.preventDefault();
-                    bufferApplyButton.click();
-                }
-            });
             bufferRerunButton.addEventListener("click", () => runHumanBufferAnalysis({ fitMap: false }));
             bufferClearButton.addEventListener("click", clearHumanBufferAnalysis);
             scenarioSelect.addEventListener("change", () => {
@@ -4097,11 +3964,7 @@
                     "active",
                     map.hasLayer(watershedLayer)
                 );
-                document.getElementById("legend-debris").classList.toggle(
-                    "active",
-                    debrisEnabled.checked && (debrisRedEnabled.checked || debrisYellowEnabled.checked)
-                );
-                document.getElementById("legend-human-buffer").classList.toggle(
+document.getElementById("legend-human-buffer").classList.toggle(
                     "active",
                     map.hasLayer(humanBufferLayerGroup) && humanBufferLayerGroup.getLayers().length > 0
                 );
@@ -4176,287 +4039,7 @@
                     persistManagedLayerState();
                     renderManagedLayers();
                 }));
-
-
-            const debrisRenderer = L.canvas({
-                padding: 0.5,
-                tolerance: 5
-            });
-
-            let debrisIndex = [];
-            let debrisIndexByFile = new Map();
-            let debrisRedLayer = null;
-            let debrisYellowLayer = null;
-            let debrisAbortController = null;
-            let loadedDebrisFile = "";
-            let loadedDebrisName = "";
-
-            function debrisPopupHtml(feature) {
-                const p = feature.properties || {};
-                const length = Number(p.LENGTH_M);
-                return `
-                    <strong>${escapeHtml(p.ZONE || "토석류 위험구간")}</strong><br>
-                    시군구: ${escapeHtml(p.SIGUNGU || "-")}<br>
-                    객체번호: ${escapeHtml(p.ID_NUM ?? "-")}<br>
-                    구간 길이: ${Number.isFinite(length) ? length.toFixed(1) : "-"} m<br>
-                    관리기관: ${escapeHtml(p.MANAGER || "-")}
-                `;
-            }
-
-            function buildDebrisLayer(featureCollection, classValue) {
-                const isRed = classValue === 1;
-                const opacity = Number(debrisOpacity.value) / 100;
-
-                return L.geoJSON(featureCollection, {
-                    pane: "debrisPane",
-                    renderer: debrisRenderer,
-                    bubblingMouseEvents: false,
-                    style: {
-                        color: isRed ? "#d7191c" : "#f6c945",
-                        weight: isRed ? 3.2 : 2.7,
-                        opacity,
-                        lineCap: "round",
-                        lineJoin: "round"
-                    },
-                    onEachFeature: (feature, layer) => {
-                        layer.bindPopup(debrisPopupHtml(feature), { maxWidth: 310 });
-                    }
-                });
-            }
-
-            function clearDebrisLayers(updateStatus = true) {
-                if (debrisAbortController) {
-                    debrisAbortController.abort();
-                    debrisAbortController = null;
-                }
-
-                [debrisRedLayer, debrisYellowLayer].forEach(layer => {
-                    if (layer && map.hasLayer(layer)) {
-                        map.removeLayer(layer);
-                    }
-                    if (layer) {
-                        layer.clearLayers();
-                    }
-                });
-
-                debrisRedLayer = null;
-                debrisYellowLayer = null;
-                loadedDebrisFile = "";
-                loadedDebrisName = "";
-                debrisClearButton.disabled = true;
-
-                if (updateStatus) {
-                    setLayerStatus("토석류 레이어를 제거했습니다.");
-                }
-            }
-
-            function updateDebrisVisibility() {
-                if (!debrisEnabled.checked) {
-                    [debrisRedLayer, debrisYellowLayer].forEach(layer => {
-                        if (layer && map.hasLayer(layer)) {
-                            map.removeLayer(layer);
-                        }
-                    });
-                    updateLegendVisibility();
-                    return;
-                }
-
-                if (debrisRedLayer) {
-                    if (debrisRedEnabled.checked && !map.hasLayer(debrisRedLayer)) {
-                        debrisRedLayer.addTo(map);
-                    } else if (!debrisRedEnabled.checked && map.hasLayer(debrisRedLayer)) {
-                        map.removeLayer(debrisRedLayer);
-                    }
-                }
-
-                if (debrisYellowLayer) {
-                    if (debrisYellowEnabled.checked && !map.hasLayer(debrisYellowLayer)) {
-                        debrisYellowLayer.addTo(map);
-                    } else if (!debrisYellowEnabled.checked && map.hasLayer(debrisYellowLayer)) {
-                        map.removeLayer(debrisYellowLayer);
-                    }
-                }
-
-                updateLegendVisibility();
-            }
-
-            async function loadSelectedDebris() {
-                const file = debrisSelect.value;
-                const row = debrisIndexByFile.get(file);
-
-                if (!debrisEnabled.checked) {
-                    setLayerStatus("먼저 ‘토석류 위험구간’을 체크해 주세요.", "error");
-                    return;
-                }
-
-                if (!row) {
-                    setLayerStatus("불러올 시군구를 선택해 주세요.", "error");
-                    return;
-                }
-
-                if (loadedDebrisFile === file && (debrisRedLayer || debrisYellowLayer)) {
-                    updateDebrisVisibility();
-                    setLayerStatus(`${row.sigungu_name} 토석류 자료가 이미 로드되어 있습니다.`, "success");
-                    return;
-                }
-
-                clearDebrisLayers(false);
-                debrisAbortController = new AbortController();
-                debrisLoadButton.disabled = true;
-                debrisSelect.disabled = true;
-                setLayerStatus(
-                    `${row.sigungu_name} 토석류 GeoJSON ${Number(row.file_size_mb).toFixed(2)} MB를 불러오는 중입니다. 잠시 기다려 주세요.`
-                );
-
-                try {
-                    const url = new URL(
-                        row.url || `./data/debris_sigungu/${row.file}`,
-                        document.baseURI
-                    );
-                    url.searchParams.set("v", APP_VERSION);
-
-                    const response = await fetch(url.href, {
-                        signal: debrisAbortController.signal,
-                        cache: "force-cache"
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP ${response.status}`);
-                    }
-
-                    const data = await response.json();
-                    const features = Array.isArray(data.features) ? data.features : [];
-                    const redFeatures = [];
-                    const yellowFeatures = [];
-
-                    features.forEach(feature => {
-                        const classValue = Number(feature?.properties?.CLASS);
-                        if (classValue === 1) {
-                            redFeatures.push(feature);
-                        } else if (classValue === 2) {
-                            yellowFeatures.push(feature);
-                        }
-                    });
-
-                    debrisRedLayer = buildDebrisLayer(
-                        { type: "FeatureCollection", features: redFeatures },
-                        1
-                    );
-                    debrisYellowLayer = buildDebrisLayer(
-                        { type: "FeatureCollection", features: yellowFeatures },
-                        2
-                    );
-
-                    loadedDebrisFile = file;
-                    loadedDebrisName = row.sigungu_name;
-                    debrisClearButton.disabled = false;
-                    updateDebrisVisibility();
-
-                    const bounds = row.bounds_epsg4326;
-                    if (Array.isArray(bounds) && bounds.length === 4) {
-                        map.fitBounds(
-                            [[bounds[1], bounds[0]], [bounds[3], bounds[2]]],
-                            { padding: [25, 25], maxZoom: 12 }
-                        );
-                    } else {
-                        const visibleLayer = debrisRedEnabled.checked
-                            ? debrisRedLayer
-                            : debrisYellowLayer;
-                        if (visibleLayer?.getBounds().isValid()) {
-                            map.fitBounds(visibleLayer.getBounds(), { padding: [25, 25], maxZoom: 12 });
-                        }
-                    }
-
-                    setLayerStatus(
-                        `${row.sigungu_name} 토석류 로드 완료 · Red ${redFeatures.length.toLocaleString()}개 · Yellow ${yellowFeatures.length.toLocaleString()}개`,
-                        "success"
-                    );
-                } catch (error) {
-                    if (error.name === "AbortError") {
-                        setLayerStatus("토석류 자료 불러오기를 취소했습니다.");
-                    } else {
-                        console.error(error);
-                        setLayerStatus(`토석류 GeoJSON 로드 실패: ${error.message}`, "error");
-                    }
-                } finally {
-                    debrisAbortController = null;
-                    debrisSelect.disabled = debrisIndex.length === 0;
-                    debrisLoadButton.disabled = debrisIndex.length === 0;
-                }
-            }
-
-            fetch(`./data/debris_sigungu/index.json?v=${APP_VERSION}`)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`HTTP ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    debrisIndex = Array.isArray(data.sigungu) ? data.sigungu : [];
-                    debrisIndexByFile = new Map(
-                        debrisIndex.map(row => [row.file, row])
-                    );
-
-                    debrisSelect.innerHTML = '<option value="">시군구 선택</option>';
-                    debrisIndex.forEach(row => {
-                        const option = document.createElement("option");
-                        option.value = row.file;
-                        option.textContent = `${row.sigungu_name} (${Number(row.file_size_mb).toFixed(2)} MB)`;
-                        debrisSelect.appendChild(option);
-                    });
-
-                    debrisSelect.disabled = false;
-                    debrisLoadButton.disabled = false;
-                    setLayerStatus(`토석류 시군구 목록 ${debrisIndex.length}개를 불러왔습니다.`, "success");
-                })
-                .catch(error => {
-                    console.error(error);
-                    debrisSelect.innerHTML = '<option value="">목록 파일 로드 실패</option>';
-                    setLayerStatus(`토석류 index.json 로드 실패: ${error.message}`, "error");
-                });
-
-            debrisEnabled.addEventListener("change", () => {
-                if (debrisEnabled.checked) {
-                    updateDebrisVisibility();
-                    setLayerStatus("시군구를 선택한 뒤 ‘선택지역 불러오기’를 누르세요.");
-                } else {
-                    updateDebrisVisibility();
-                    setLayerStatus("토석류 레이어를 숨겼습니다.");
-                }
-                persistManagedLayerState();
-                renderManagedLayers();
-            });
-
-            debrisLoadButton.addEventListener("click", loadSelectedDebris);
-            debrisClearButton.addEventListener("click", () => clearDebrisLayers(true));
-            debrisRedEnabled.addEventListener("change", updateDebrisVisibility);
-            debrisYellowEnabled.addEventListener("change", updateDebrisVisibility);
-
-            debrisOpacity.addEventListener("input", () => {
-                const value = Number(debrisOpacity.value);
-                debrisOpacityValue.textContent = `${value}%`;
-                const opacity = value / 100;
-                if (debrisRedLayer) {
-                    debrisRedLayer.setStyle({ opacity });
-                }
-                if (debrisYellowLayer) {
-                    debrisYellowLayer.setStyle({ opacity });
-                }
-            });
-
-            registerManagedLayer(
-                "debris",
-                "토석류 위험구간",
-                "analysis",
-                () => debrisEnabled.checked,
-                active => {
-                    debrisEnabled.checked = active;
-                    updateDebrisVisibility();
-                }
-            );
-
-            let sigunguLayer = null;
+let sigunguLayer = null;
             let emdLayer = null;
 
             fetch(`./data/boundary/gyeongbuk_sigungu.geojson?v=${APP_VERSION}`)
@@ -4489,13 +4072,8 @@
                                 direction: "top",
                                 className: "admin-tooltip"
                             });
-                            layer.bindPopup(`<strong>${escapeHtml(name)}</strong><br>토석류 자료는 우측 패널에서 선택해 불러옵니다.`);
+                            layer.bindPopup(`<strong>${escapeHtml(name)}</strong>`);
                             layer.on("click", () => {
-                                const match = debrisIndex.find(row => row.sigungu_name === name);
-                                if (match) {
-                                    debrisSelect.value = match.file;
-                                    setLayerStatus(`${name}이 선택되었습니다. 토석류 불러오기 버튼을 누르세요.`);
-                                }
                                 map.fitBounds(layer.getBounds(), { padding: [25, 25], maxZoom: 11 });
                             });
                         }
