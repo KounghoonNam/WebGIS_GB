@@ -22,7 +22,7 @@
 - `sigungu4.geojson` 4개 시군 경계, `candidates.geojson` 광역 탐지 후보(대표점), `ortho555.geojson` 정사영상 판독
 - `boundaries193.geojson` 판독 경계, `crowns.geojson` 크라운, `sites187.geojson` 187개소 판별 결과와 FVM·SPH 지표
 - `fvm_footprints.geojson`·`sph_footprints.geojson` 최대 유동 심도 0.1 m 이상 범위, `geoprofiles.geojson` 유하 경로
-- `sites/<sid>.json` 사이트별 3차원 지형(5 m DEM 축소), 판독 경계, FVM·SPH 최대 유동 심도, 지오프로파일
+- `sites/<sid>.json` 지점별 3차원 지형(5 m DEM 축소), 판독 경계, FVM·SPH 최대 유동 심도, 지오프로파일
 - `cl_result.json` 지속학습 예비 실험, `rl_result.json`·`rl_traces_2023.json` 경보 예비 모의
 
 좌표계는 WGS84(EPSG:4326)임.

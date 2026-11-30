@@ -36,7 +36,7 @@ select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;
 <main>
 <div id="map"></div>
 <aside>
-<nav><button data-t="t1" class="on">인벤토리 단계</button><button data-t="t2">사이트 상세</button><button data-t="t3">2023 경보 트윈</button><button data-t="t4">지속학습 실험</button></nav>
+<nav><button data-t="t1" class="on">인벤토리 구축 단계</button><button data-t="t2">지점 상세 분석</button><button data-t="t3">2023 경보 모의</button><button data-t="t4">지속학습 실험</button></nav>
 <section id="t1" class="on">
 <h2>인벤토리 구축 단계(2023년 7월 9~19일 호우)</h2>
 <div class="steps">
@@ -46,13 +46,13 @@ select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;
 <div class="step" style="--c:#2ca02c"><b id="n4">179</b>예비 인벤토리(5 m DEM FVM·SPH)<br><small>토석류 158 · 사면붕괴 21 · 비산사태 6 · 판별 유보 2</small></div>
 </div>
 <h3>이용 방법</h3>
-<ul><li>지도 오른쪽 위 레이어 목록에서 단계별 자료의 표시 여부를 선택함</li>
-<li>187개소 지점을 선택하면 <b>사이트 상세</b>에 3차원 지형, FVM·SPH 유동 심도, 지오프로파일(크라운에서 최급경사 유하 경로 종단면)이 표시됨</li>
-<li><b>2023 경보 트윈</b>에서 시간 막대를 이동하면 시군별 발생 확률과 정책별 경보 상태, 인명피해 11개소 붕괴 시각이 지도에 함께 표시됨</li></ul>
+<ul><li>지도 우측 상단 레이어 목록에서 단계별 자료의 표시 여부를 선택함</li>
+<li>187개소 지점을 선택하면 <b>지점 상세 분석</b>에 3차원 지형, FVM·SPH 유동 심도, 지오프로파일(크라운에서 최급경사 유하 경로 종단면)이 표시됨</li>
+<li><b>2023 경보 모의</b>에서 시간 선택 막대를 이동하면 시군별 발생 확률과 정책별 경보 상태, 인명피해 11개소 붕괴 시각이 지도에 함께 표시됨</li></ul>
 <p class="muted">자료: Sentinel-2(ESA), 국토지리정보원 정사영상 판독, 5 m DEM, 기상청 AWS 시간 강우, 산림청 산사태 피해 현황(2016~2025년). 해석: SlopeLab Debris_FV(FVM)·Debris_SPH. 예비 연구 결과이며 판별 결과는 독립 검증 전 단계임.</p>
 </section>
-<section id="t2"><h2 id="sTitle">지도에서 187개소 중 한 곳을 선택하세요</h2>
-<div class="ctl"><label>3차원 색상 <select id="sColor"><option value="fvm">FVM 최대 유동 심도</option><option value="sph">SPH 최대 유동 심도</option><option value="B">판독 경계</option></select></label></div>
+<section id="t2"><h2 id="sTitle">지도에서 187개소 중 한 지점을 선택하면 상세 분석이 표시됨</h2>
+<div class="ctl"><label>3차원 표시 항목 <select id="sColor"><option value="fvm">FVM 최대 유동 심도</option><option value="sph">SPH 최대 유동 심도</option><option value="B">판독 경계</option></select></label></div>
 <div id="s3d" class="plot"></div><div id="sProf" class="plot s"></div><div id="sInfo"></div></section>
 <section id="t3"><h2>2023년 7월 호우 경보 예비 모의</h2>
 <p class="muted">발생 확률 p<sub>t</sub>는 2016~2022년 경북 시군·호우 사건 자료로 학습한 로지스틱 모형을 사건 시작 후 시간 누적 강우에 적용한 값임. 정책: B0 권역 고정 누적강우 기준, B1 확률 0.5 임계치, B2 비용 민감형, RL 안전 제약 없는 오프라인 강화학습(적합 Q 반복, 2016~2022 학습). 손실 = 미대피 노출 × 100 + 경보 시간 + 신규 발령 × 2(대피 소요 2시간).</p>
@@ -128,7 +128,7 @@ Promise.all([J('rl_traces_2023.json'),J('rl_result.json')]).then(([tr,res])=>{
  const draw=()=>{const g=tr[sel.value],t=+sl.value;document.getElementById('wTime').textContent=g.time[t];
   const yAl=POL.map((k,i)=>({x:g.time,y:g[k].map(v=>v?(i+1):null),mode:'markers',marker:{symbol:'line-ew-open',size:9,color:PC[k]},yaxis:'y3',name:k+' 경보'}));
   const fl=g.fail.map(([s,tm])=>({x:[tm,tm],y:[0,1],mode:'lines',line:{color:'#c62828',dash:'dot'},yaxis:'y2',name:s,showlegend:false}));
-  Plotly.react('wPlot',[{x:g.time,y:g.r1,type:'bar',name:'시간 강우(mm)',marker:{color:'#6baed6'}},{x:g.time,y:g.p,yaxis:'y2',name:'발생 확률 p',line:{color:'#000'}},...yAl,...fl,
+  Plotly.react('wPlot',[{x:g.time,y:g.r1,type:'bar',name:'시간 강우량(mm)',marker:{color:'#6baed6'}},{x:g.time,y:g.p,yaxis:'y2',name:'발생 확률 p',line:{color:'#000'}},...yAl,...fl,
    {x:[g.time[t],g.time[t]],y:[0,1],yaxis:'y2',mode:'lines',line:{color:'#1f5fbf',width:2},showlegend:false}],
    {margin:{l:44,r:40,t:10,b:30},legend:{orientation:'h',y:-.18,font:{size:10.5}},xaxis:{range:['2023-07-13 12:00','2023-07-16 12:00']},
     yaxis:{title:'mm/h',domain:[0,.45]},yaxis2:{overlaying:'y',side:'right',range:[0,1],title:'p'},yaxis3:{domain:[.55,1],tickvals:[1,2,3,4],ticktext:POL,range:[.5,4.5]}},{responsive:true,displaylogo:false});
@@ -139,7 +139,7 @@ Promise.all([J('rl_traces_2023.json'),J('rl_result.json')]).then(([tr,res])=>{
   POL.map(k=>`<tr><td>${k}</td><td>${o[k].miss.toFixed(2)}</td><td>${o[k].alert_h}</td><td>${o[k].starts}</td><td>${o[k].loss.toFixed(1)}</td></tr>`).join('')+'</table>'+
   `<p class="muted">B0 권역 고정 기준 = 학습 사건 누적강우 상위 20 %(${res.R0_mm.toFixed(0)} mm), B2 확률 기준 = ${res.p_star.toFixed(2)}. 학습 사건 ${res.train_episodes}개(발생 ${res.train_pos}개), 2016~2022년 붕괴 시각은 발생 확률 증가분에 비례해 표집한 반합성 자료임. 소규모 예비 모의이며 정책 우열의 일반화에는 다수 사건 검증이 필요함.</p>`;
 });
-J('cl_result.json').then(r=>{const R=r.res,K=['S1','S2','S3','S4'],N={S1:'S1 고정(2016~2020)',S2:'S2 신규 연도만',S3:'S3 누적 일괄',S4:'S4 지속학습(리플레이+EWC)'};
+J('cl_result.json').then(r=>{const R=r.res,K=['S1','S2','S3','S4'],N={S1:'S1 고정(2016~2020)',S2:'S2 신규 연도 재학습',S3:'S3 누적 일괄 재학습',S4:'S4 지속학습(리플레이+EWC)'};
  document.getElementById('clTxt').innerHTML=`<p>경북 22개 시군 × 호우 사건(2016~2025년, ${r.info.n_rows}개 표본, 산림청 피해 기록 발생 ${r.info.pos_total}건)에서 강우 특성(사건 누적·최대 24시간·선행 7일·최대 시간 강우)으로 시군 발생 여부를 예측함. 2016~2020년 초기 학습, 2021·2022년 갱신, 2023년 사건은 학습 전 평가 자료로 고정함.</p>`+
   '<table><tr><th>전략</th><th>2023 AUC(95% 신뢰구간)</th><th>2023 Brier</th><th>2016~2020 AUC(망각)</th></tr>'+K.map(k=>`<tr><td>${N[k]}</td><td>${R[k].auc23.toFixed(3)} (${R[k].ci23[0]}~${R[k].ci23[1]})</td><td>${R[k].brier23.toFixed(3)}</td><td>${R[k].auc_past.toFixed(3)}</td></tr>`).join('')+'</table>'+
   '<p class="muted">시군·사건 단위 주소 기록에서는 전략 간 차이가 신뢰구간 안에 있어 판별되지 않음. 크라운 단위 인벤토리와 사면 단위 표본이 필요한 근거임.</p>';
