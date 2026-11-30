@@ -45,14 +45,14 @@ select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;
 <div class="step" style="--c:#7b4ea3"><b>187</b>물리해석 대상<br><small>인명피해 11개소 현장 경계 통합</small></div>
 <div class="step" style="--c:#2ca02c"><b id="n4">179</b>예비 인벤토리(5 m DEM FVM·SPH)<br><small>토석류 158 · 사면붕괴 21 · 비산사태 6 · 판별 유보 2</small></div>
 </div>
-<h3>보는 방법</h3>
-<ul><li>지도 오른쪽 위 레이어 목록에서 단계별 자료를 켜고 끔</li>
-<li>187개소 점을 누르면 <b>사이트 상세</b>에 3차원 지형, FVM·SPH 흐름 깊이, 지오프로파일(크라운에서 최급경사 흐름길 종단면)이 표시됨</li>
-<li><b>2023 경보 트윈</b>에서 시간 막대를 움직이면 시군별 발생 확률과 정책별 경보 상태, 인명피해 11개소 붕괴 시각이 지도에 함께 표시됨</li></ul>
+<h3>이용 방법</h3>
+<ul><li>지도 오른쪽 위 레이어 목록에서 단계별 자료의 표시 여부를 선택함</li>
+<li>187개소 지점을 선택하면 <b>사이트 상세</b>에 3차원 지형, FVM·SPH 유동 심도, 지오프로파일(크라운에서 최급경사 유하 경로 종단면)이 표시됨</li>
+<li><b>2023 경보 트윈</b>에서 시간 막대를 이동하면 시군별 발생 확률과 정책별 경보 상태, 인명피해 11개소 붕괴 시각이 지도에 함께 표시됨</li></ul>
 <p class="muted">자료: Sentinel-2(ESA), 국토지리정보원 정사영상 판독, 5 m DEM, 기상청 AWS 시간 강우, 산림청 산사태 피해 현황(2016~2025년). 해석: SlopeLab Debris_FV(FVM)·Debris_SPH. 예비 연구 결과이며 판별 결과는 독립 검증 전 단계임.</p>
 </section>
 <section id="t2"><h2 id="sTitle">지도에서 187개소 중 한 곳을 선택하세요</h2>
-<div class="ctl"><label>3차원 색상 <select id="sColor"><option value="fvm">FVM 최대 흐름 깊이</option><option value="sph">SPH 최대 흐름 깊이</option><option value="B">판독 경계</option></select></label></div>
+<div class="ctl"><label>3차원 색상 <select id="sColor"><option value="fvm">FVM 최대 유동 심도</option><option value="sph">SPH 최대 유동 심도</option><option value="B">판독 경계</option></select></label></div>
 <div id="s3d" class="plot"></div><div id="sProf" class="plot s"></div><div id="sInfo"></div></section>
 <section id="t3"><h2>2023년 7월 호우 경보 예비 모의</h2>
 <p class="muted">발생 확률 p<sub>t</sub>는 2016~2022년 경북 시군·호우 사건 자료로 학습한 로지스틱 모형을 사건 시작 후 시간 누적 강우에 적용한 값임. 정책: B0 권역 고정 누적강우 기준, B1 확률 0.5 임계치, B2 비용 민감형, RL 안전 제약 없는 오프라인 강화학습(적합 Q 반복, 2016~2022 학습). 손실 = 미대피 노출 × 100 + 경보 시간 + 신규 발령 × 2(대피 소요 2시간).</p>
@@ -85,7 +85,7 @@ Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson')
  const L8=L.geoJSON(st,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5.5,color:'#fff',weight:1,fillColor:COL[f.properties.cls]||'#000',fillOpacity:1}),
    onEachFeature:(f,l)=>{l.bindTooltip(f.properties.sid+' · '+f.properties.cls);l.on('click',()=>openSite(f.properties.sid))}});
  const L9=L.geoJSON(cs,{pointToLayer:(f,ll)=>L.marker(ll,{icon:L.divIcon({html:'<div style="font-size:20px;color:#ffd400;text-shadow:0 0 2px #000">★</div>',className:'',iconSize:[20,20],iconAnchor:[10,12]})}).on('click',()=>openSite(f.properties.sid))});
- [[L1,'① 광역 탐지 후보 5,932'],[L2,'② 정사영상 판독 555'],[L3,'③ 산사태 판독 경계 193'],[L4,'③ 크라운 148'],[L7,'④ 지오프로파일(흐름길)'],[L5,'⑤ FVM 영향 범위'],[L6,'⑤ SPH 영향 범위'],[L8,'⑥ 187개소 판별(예비 인벤토리)'],[L9,'인명피해 11개소']].forEach(([l,n])=>ctl.addOverlay(l,n));
+ [[L1,'① 광역 탐지 후보 5,932'],[L2,'② 정사영상 판독 555'],[L3,'③ 산사태 판독 경계 193'],[L4,'③ 크라운 148'],[L7,'④ 지오프로파일(유하 경로)'],[L5,'⑤ FVM 영향 범위'],[L6,'⑤ SPH 영향 범위'],[L8,'⑥ 187개소 판별(예비 인벤토리)'],[L9,'인명피해 11개소']].forEach(([l,n])=>ctl.addOverlay(l,n));
  L8.addTo(map);L9.addTo(map);
  const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COL).map(([k,c])=>`<i style="background:${c}"></i>${k}`).join('<br>')+'<br><span style="color:#d4a400">★</span> 인명피해 지점';return d};lg.addTo(map);
 });
@@ -104,16 +104,16 @@ function drawSite(){const s=cur,key=document.getElementById('sColor').value,info
  const ny=s.z.length,nx=s.z[0].length,xs=[...Array(nx).keys()].map(i=>i*s.res),ys=[...Array(ny).keys()].map(i=>(ny-1-i)*s.res);
  const sc=s[key];const cmax=key=='B'?1:Math.max(0.5,...sc.flat());
  const surf={type:'surface',x:xs,y:ys,z:s.z,surfacecolor:sc,cmin:0,cmax:cmax,colorscale:key=='B'?[[0,'#d9d9d9'],[1,'#ffb000']]:[[0,'#e8e8e8'],[0.02,'#c6dbef'],[0.3,'#4292c6'],[1,'#08306b']],
-  colorbar:{title:{text:key=='B'?'경계':'깊이(m)'},len:.6,thickness:10},lighting:{ambient:.6,diffuse:.8},showscale:key!='B'};
+  colorbar:{title:{text:key=='B'?'경계':'유동 심도(m)'},len:.6,thickness:10},lighting:{ambient:.6,diffuse:.8},showscale:key!='B'};
  const px=s.path.map(p=>p[1]*s.res),py=s.path.map(p=>(ny-1-p[0])*s.res),pz=s.path.map(p=>s.z[p[0]][p[1]]+2);
- const path={type:'scatter3d',mode:'lines',x:px,y:py,z:pz,line:{color:'#00b8d4',width:6},name:'흐름길'};
+ const path={type:'scatter3d',mode:'lines',x:px,y:py,z:pz,line:{color:'#00b8d4',width:6},name:'유하 경로'};
  const c=s.crown,cr={type:'scatter3d',mode:'markers',x:[c[1]*s.res],y:[(ny-1-c[0])*s.res],z:[s.z[c[0]][c[1]]+4],marker:{size:6,color:'#ff00ff'},name:'크라운'};
  Plotly.react('s3d',[surf,path,cr],{margin:{l:0,r:0,t:0,b:0},showlegend:false,scene:{aspectmode:'data',xaxis:{title:''},yaxis:{title:''},zaxis:{title:'표고(m)'},camera:{eye:{x:-1.4,y:-1.4,z:1.1}}}},{responsive:true,displaylogo:false});
  const p=s.profile,inB=p.d.map((d,i)=>p.inB[i]?p.z[i]:null);
- Plotly.react('sProf',[{x:p.d,y:p.z,name:'지표(5 m DEM)',line:{color:'#555'}},{x:p.d,y:inB,name:'판독 경계 안',line:{color:'#ffb000',width:5}},
-  {x:p.d,y:p.fvm,name:'FVM 깊이',yaxis:'y2',type:'bar',marker:{color:'#1f77b4'},opacity:.6},{x:p.d,y:p.sph,name:'SPH 깊이',yaxis:'y2',type:'bar',marker:{color:'#d62728'},opacity:.45}],
-  {margin:{l:50,r:45,t:24,b:78},title:{text:'지오프로파일(왼쪽 말단, 오른쪽 크라운; 최급경사 흐름길)',font:{size:12.5}},legend:{orientation:'h',y:-.42,font:{size:11}},barmode:'overlay',
-   xaxis:{title:'크라운으로부터 흐름길 거리(m)',autorange:'reversed'},yaxis:{title:'표고(m)'},yaxis2:{overlaying:'y',side:'right',title:'흐름 깊이(m)',showgrid:false}},{responsive:true,displaylogo:false});
+ Plotly.react('sProf',[{x:p.d,y:p.z,name:'지표면 표고(5 m DEM)',line:{color:'#555'}},{x:p.d,y:inB,name:'판독 경계 내부',line:{color:'#ffb000',width:5}},
+  {x:p.d,y:p.fvm,name:'FVM 유동 심도',yaxis:'y2',type:'bar',marker:{color:'#1f77b4'},opacity:.6},{x:p.d,y:p.sph,name:'SPH 유동 심도',yaxis:'y2',type:'bar',marker:{color:'#d62728'},opacity:.45}],
+  {margin:{l:50,r:45,t:24,b:78},title:{text:'지오프로파일(좌측 말단, 우측 크라운; 최급경사 유하 경로)',font:{size:12.5}},legend:{orientation:'h',y:-.42,font:{size:11}},barmode:'overlay',
+   xaxis:{title:'크라운 기준 유하 거리(m)',autorange:'reversed'},yaxis:{title:'표고(m)'},yaxis2:{overlaying:'y',side:'right',title:'유동 심도(m)',showgrid:false}},{responsive:true,displaylogo:false});
  const rows=[['면적(m²)','면적_m2'],['전체 길이(m)','전체길이_m'],['붕괴부·유하부·퇴적부(m)',null],['FVM 피복률·이탈률·IoU',null],['SPH 피복률·이탈률·IoU',null],['도달거리 FVM·SPH(m)',null],['최종 체적 FVM·SPH(m³)',null],['계산 시간 FVM·SPH(초)',null],['FVM·SPH 일치도(IoU)','FVM_SPH_IoU'],['종단 판정','종단사유']];
  const v=k=>info[k]==null?'–':info[k];
  const val={2:`${v('붕괴부_길이_m')} · ${v('유하부_길이_m')} · ${v('퇴적부_길이_m')}`,3:`${v('FVM_피복률')} · ${v('FVM_이탈률')} · ${v('FVM_IoU')}`,4:`${v('SPH_피복률')} · ${v('SPH_이탈률')} · ${v('SPH_IoU')}`,
