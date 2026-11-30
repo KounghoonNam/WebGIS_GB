@@ -1,0 +1,38 @@
+{
+ "R0_mm": 92.96000000000002,
+ "p_star": 0.24,
+ "train_episodes": 1638,
+ "train_pos": 106,
+ "insample_mean_loss": {
+  "B0": 9.9,
+  "B1": 6.333333333333333,
+  "B2": 6.85,
+  "RL": 5.32
+ },
+ "test2023": {
+  "B0": {
+   "miss": 0.0,
+   "alert_h": 469,
+   "starts": 18,
+   "loss": 505.0
+  },
+  "B1": {
+   "miss": 11.0,
+   "alert_h": 0,
+   "starts": 0,
+   "loss": 1100.0
+  },
+  "B2": {
+   "miss": 0.0,
+   "alert_h": 389,
+   "starts": 18,
+   "loss": 425.0
+  },
+  "RL": {
+   "miss": 3.5,
+   "alert_h": 71,
+   "starts": 14,
+   "loss": 449.0
+  }
+ }
+}

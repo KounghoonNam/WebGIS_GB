@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2023. 7.9~19 호우 경북 북부 산사태 인벤토리 맵핑</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2430;--muted:#5d6b7a;--line:#d9dee5;--accent:#1f5fbf;--warn:#c62828}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg)}
+header{height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#1f3864;color:#fff}
+header h1{font-size:17px;margin:0;font-weight:700}header span{font-size:12.5px;opacity:.85}
+main{display:flex;height:calc(100% - 52px)}#map{flex:1 1 58%;min-width:0}
+aside{flex:0 0 42%;max-width:640px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+nav{display:flex;border-bottom:1px solid var(--line)}nav button{flex:1;padding:10px 4px;border:0;background:none;font:inherit;font-size:13.5px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+section{display:none;overflow:auto;padding:12px 14px;flex:1}section.on{display:block}
+h2{font-size:15px;margin:6px 0 8px}h3{font-size:13.5px;margin:12px 0 6px;color:#24344d}
+p,li{font-size:12.8px;line-height:1.6;color:#2b3542}.muted{color:var(--muted);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.step{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:8px 10px}
+.step b{display:block;font-size:20px;color:var(--c)}.step small{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:12.3px}td,th{border:1px solid var(--line);padding:4px 6px;text-align:left}th{background:#eef2f7}
+.plot{width:100%;height:330px}.plot.s{height:250px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.ctl label{font-size:12.5px}
+select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;min-width:160px}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;color:#fff}
+.legend{background:#fff;padding:6px 8px;border-radius:6px;font-size:12px;line-height:1.5;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@media (max-width:860px){main{flex-direction:column}#map{flex:0 0 50vh}aside{max-width:none;flex:1}}
+</style>
+</head>
+<body>
+<header><h1>2023. 7.9~19 호우 경북 북부 산사태 인벤토리 맵핑</h1><span>예천·영주·문경·봉화 · 광역 탐지, 국지 탐지, 경계·크라운, 지오프로파일, FVM·SPH 판별, 경보 예비 모의</span></header>
+<main>
+<div id="map"></div>
+<aside>
+<nav><button data-t="t1" class="on">인벤토리 단계</button><button data-t="t2">사이트 상세</button><button data-t="t3">2023 경보 트윈</button><button data-t="t4">지속학습 실험</button></nav>
+<section id="t1" class="on">
+<h2>인벤토리 구축 단계(2023년 7월 9~19일 호우)</h2>
+<div class="steps">
+<div class="step" style="--c:#e8743b"><b id="n1">5,932</b>광역 탐지(Sentinel-2)<br><small>비교 영상 6.1~7.12·7.16~8.10 식생지수 감소 후보</small></div>
+<div class="step" style="--c:#4c78a8"><b id="n2">555</b>국지 탐지(정사영상 0.25 m 판독)<br><small>산사태 판독 경계 193개, 크라운 148개</small></div>
+<div class="step" style="--c:#7b4ea3"><b>187</b>물리해석 대상<br><small>인명피해 11개소 현장 경계 통합</small></div>
+<div class="step" style="--c:#2ca02c"><b id="n4">179</b>예비 인벤토리(5 m DEM FVM·SPH)<br><small>토석류 158 · 사면붕괴 21 · 비산사태 6 · 판별 유보 2</small></div>
+</div>
+<h3>보는 방법</h3>
+<ul><li>지도 오른쪽 위 레이어 목록에서 단계별 자료를 켜고 끔</li>
+<li>187개소 점을 누르면 <b>사이트 상세</b>에 3차원 지형, FVM·SPH 흐름 깊이, 지오프로파일(크라운에서 최급경사 흐름길 종단면)이 표시됨</li>
+<li><b>2023 경보 트윈</b>에서 시간 막대를 움직이면 시군별 발생 확률과 정책별 경보 상태, 인명피해 11개소 붕괴 시각이 지도에 함께 표시됨</li></ul>
+<p class="muted">자료: Sentinel-2(ESA), 국토지리정보원 정사영상 판독, 5 m DEM, 기상청 AWS 시간 강우, 산림청 산사태 피해 현황(2016~2025년). 해석: SlopeLab Debris_FV(FVM)·Debris_SPH. 예비 연구 결과이며 판별 결과는 독립 검증 전 단계임.</p>
+</section>
+<section id="t2"><h2 id="sTitle">지도에서 187개소 중 한 곳을 선택하세요</h2>
+<div class="ctl"><label>3차원 색상 <select id="sColor"><option value="fvm">FVM 최대 흐름 깊이</option><option value="sph">SPH 최대 흐름 깊이</option><option value="B">판독 경계</option></select></label></div>
+<div id="s3d" class="plot"></div><div id="sProf" class="plot s"></div><div id="sInfo"></div></section>
+<section id="t3"><h2>2023년 7월 호우 경보 예비 모의</h2>
+<p class="muted">발생 확률 p<sub>t</sub>는 2016~2022년 경북 시군·호우 사건 자료로 학습한 로지스틱 모형을 사건 시작 후 시간 누적 강우에 적용한 값임. 정책: B0 권역 고정 누적강우 기준, B1 확률 0.5 임계치, B2 비용 민감형, RL 안전 제약 없는 오프라인 강화학습(적합 Q 반복, 2016~2022 학습). 손실 = 미대피 노출 × 100 + 경보 시간 + 신규 발령 × 2(대피 소요 2시간).</p>
+<div class="ctl"><label>시군 <select id="wSg"></select></label><input id="wT" type="range" min="0" max="0" value="0"><span id="wTime" class="muted"></span></div>
+<div id="wPlot" class="plot"></div><div id="wTab"></div></section>
+<section id="t4"><h2>지속학습 예비 실험</h2><div id="clTxt"></div><div id="clPlot" class="plot s"></div></section>
+</aside>
+</main>
+<script>
+const COL={"토석류":"#d62728","사면붕괴":"#ff9f1c","비산사태":"#1f5fbf","판별 유보":"#8c8c8c"};
+const map=L.map('map',{preferCanvas:true}).setView([36.75,128.5],10);
+const base={"영상(Esri)":L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}),
+ "음영기복(Esri)":L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Esri'}),
+ "지도(OSM)":L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'})};
+base["음영기복(Esri)"].addTo(map);
+const J=u=>fetch('data/'+u).then(r=>r.json());
+const ov={};const ctl=L.control.layers(base,ov,{collapsed:window.innerWidth<1400}).addTo(map);
+let sgLayer, sgFeat={};
+Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson'),J('boundaries193.geojson'),J('crowns.geojson'),
+ J('sites187.geojson'),J('fvm_footprints.geojson'),J('sph_footprints.geojson'),J('geoprofiles.geojson'),J('casualty11.geojson')]).then(([sg,ca,oo,bd,cr,st,fv,sp,gp,cs])=>{
+ sgLayer=L.geoJSON(sg,{style:{color:'#222',weight:2,fill:true,fillOpacity:0.05},onEachFeature:(f,l)=>{sgFeat[f.properties.name]=l;l.bindTooltip(f.properties.name,{permanent:true,direction:'center',className:''})}}).addTo(map);
+ const fit=()=>{map.invalidateSize();map.fitBounds(sgLayer.getBounds(),{padding:[10,10]})};fit();setTimeout(fit,300);window.addEventListener('resize',()=>map.invalidateSize());
+ const pt=(c,r)=>(f,ll)=>L.circleMarker(ll,{radius:r,color:c,weight:0,fillOpacity:.8});
+ const L1=L.geoJSON(ca,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:2,weight:0,fillColor:f.properties.t=='7월 호우'?'#e8743b':'#aaa',fillOpacity:.8})});
+ const L2=L.geoJSON(oo,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3.5,weight:0,fillColor:f.properties.ls==1?'#d62728':'#4c78a8',fillOpacity:.9}),onEachFeature:(f,l)=>l.bindPopup('정사영상 판독: '+(f.properties.ls==1?'산사태':'비산사태')+'<br>'+(f.properties.why||''))});
+ const L3=L.geoJSON(bd,{style:{color:'#ffd400',weight:1.5,fillOpacity:.15}});
+ const L4=L.geoJSON(cr,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4,color:'#000',weight:1,fillColor:'#ff00ff',fillOpacity:1}),onEachFeature:(f,l)=>l.bindPopup('크라운 '+f.properties.no+' · 신뢰도 '+f.properties.conf)});
+ const L5=L.geoJSON(fv,{style:{color:'#1f77b4',weight:1,fillOpacity:.35}});const L6=L.geoJSON(sp,{style:{color:'#d62728',weight:1,fillOpacity:.25}});
+ const L7=L.geoJSON(gp,{style:{color:'#00e5ff',weight:2}});
+ const L8=L.geoJSON(st,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5.5,color:'#fff',weight:1,fillColor:COL[f.properties.cls]||'#000',fillOpacity:1}),
+   onEachFeature:(f,l)=>{l.bindTooltip(f.properties.sid+' · '+f.properties.cls);l.on('click',()=>openSite(f.properties.sid))}});
+ const L9=L.geoJSON(cs,{pointToLayer:(f,ll)=>L.marker(ll,{icon:L.divIcon({html:'<div style="font-size:20px;color:#ffd400;text-shadow:0 0 2px #000">★</div>',className:'',iconSize:[20,20],iconAnchor:[10,12]})}).on('click',()=>openSite(f.properties.sid))});
+ [[L1,'① 광역 탐지 후보 5,932'],[L2,'② 정사영상 판독 555'],[L3,'③ 산사태 판독 경계 193'],[L4,'③ 크라운 148'],[L7,'④ 지오프로파일(흐름길)'],[L5,'⑤ FVM 영향 범위'],[L6,'⑤ SPH 영향 범위'],[L8,'⑥ 187개소 판별(예비 인벤토리)'],[L9,'인명피해 11개소']].forEach(([l,n])=>ctl.addOverlay(l,n));
+ L8.addTo(map);L9.addTo(map);
+ const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COL).map(([k,c])=>`<i style="background:${c}"></i>${k}`).join('<br>')+'<br><span style="color:#d4a400">★</span> 인명피해 지점';return d};lg.addTo(map);
+});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');window.dispatchEvent(new Event('resize'))});
+const tab=id=>document.querySelector(`nav button[data-t=${id}]`).click();
+let cur=null;
+let hl=null;
+function openSite(sid){J('sites/'+encodeURIComponent(sid)+'.json').then(s=>{cur=s;tab('t2');drawSite();
+ Promise.all([J('fvm_footprints.geojson'),J('sph_footprints.geojson'),J('geoprofiles.geojson')]).then(([a,b,c])=>{if(hl)map.removeLayer(hl);
+  const pick=g=>({type:'FeatureCollection',features:g.features.filter(f=>f.properties.sid==sid)});
+  hl=L.layerGroup([L.geoJSON(pick(a),{style:{color:'#1f77b4',weight:2,fillOpacity:.3}}),L.geoJSON(pick(b),{style:{color:'#d62728',weight:2,fillOpacity:.15}}),L.geoJSON(pick(c),{style:{color:'#00e5ff',weight:3}})]).addTo(map);
+  const bb=L.geoJSON(pick(a)).getBounds();if(bb.isValid())map.flyToBounds(bb.pad(0.6),{maxZoom:16});});})}
+document.getElementById('sColor').onchange=()=>cur&&drawSite();
+function drawSite(){const s=cur,key=document.getElementById('sColor').value,info=s.info;
+ document.getElementById('sTitle').textContent=`${s.sid} · ${info.cls} (${info['지형']||''})`;
+ const ny=s.z.length,nx=s.z[0].length,xs=[...Array(nx).keys()].map(i=>i*s.res),ys=[...Array(ny).keys()].map(i=>(ny-1-i)*s.res);
+ const sc=s[key];const cmax=key=='B'?1:Math.max(0.5,...sc.flat());
+ const surf={type:'surface',x:xs,y:ys,z:s.z,surfacecolor:sc,cmin:0,cmax:cmax,colorscale:key=='B'?[[0,'#d9d9d9'],[1,'#ffb000']]:[[0,'#e8e8e8'],[0.02,'#c6dbef'],[0.3,'#4292c6'],[1,'#08306b']],
+  colorbar:{title:{text:key=='B'?'경계':'깊이(m)'},len:.6,thickness:10},lighting:{ambient:.6,diffuse:.8},showscale:key!='B'};
+ const px=s.path.map(p=>p[1]*s.res),py=s.path.map(p=>(ny-1-p[0])*s.res),pz=s.path.map(p=>s.z[p[0]][p[1]]+2);
+ const path={type:'scatter3d',mode:'lines',x:px,y:py,z:pz,line:{color:'#00b8d4',width:6},name:'흐름길'};
+ const c=s.crown,cr={type:'scatter3d',mode:'markers',x:[c[1]*s.res],y:[(ny-1-c[0])*s.res],z:[s.z[c[0]][c[1]]+4],marker:{size:6,color:'#ff00ff'},name:'크라운'};
+ Plotly.react('s3d',[surf,path,cr],{margin:{l:0,r:0,t:0,b:0},showlegend:false,scene:{aspectmode:'data',xaxis:{title:''},yaxis:{title:''},zaxis:{title:'표고(m)'},camera:{eye:{x:-1.4,y:-1.4,z:1.1}}}},{responsive:true,displaylogo:false});
+ const p=s.profile,inB=p.d.map((d,i)=>p.inB[i]?p.z[i]:null);
+ Plotly.react('sProf',[{x:p.d,y:p.z,name:'지표(5 m DEM)',line:{color:'#555'}},{x:p.d,y:inB,name:'판독 경계 안',line:{color:'#ffb000',width:5}},
+  {x:p.d,y:p.fvm,name:'FVM 깊이',yaxis:'y2',type:'bar',marker:{color:'#1f77b4'},opacity:.6},{x:p.d,y:p.sph,name:'SPH 깊이',yaxis:'y2',type:'bar',marker:{color:'#d62728'},opacity:.45}],
+  {margin:{l:50,r:45,t:24,b:78},title:{text:'지오프로파일(왼쪽 말단, 오른쪽 크라운; 최급경사 흐름길)',font:{size:12.5}},legend:{orientation:'h',y:-.42,font:{size:11}},barmode:'overlay',
+   xaxis:{title:'크라운으로부터 흐름길 거리(m)',autorange:'reversed'},yaxis:{title:'표고(m)'},yaxis2:{overlaying:'y',side:'right',title:'흐름 깊이(m)',showgrid:false}},{responsive:true,displaylogo:false});
+ const rows=[['면적(m²)','면적_m2'],['전체 길이(m)','전체길이_m'],['붕괴부·유하부·퇴적부(m)',null],['FVM 피복률·이탈률·IoU',null],['SPH 피복률·이탈률·IoU',null],['도달거리 FVM·SPH(m)',null],['최종 체적 FVM·SPH(m³)',null],['계산 시간 FVM·SPH(초)',null],['FVM·SPH 일치도(IoU)','FVM_SPH_IoU'],['종단 판정','종단사유']];
+ const v=k=>info[k]==null?'–':info[k];
+ const val={2:`${v('붕괴부_길이_m')} · ${v('유하부_길이_m')} · ${v('퇴적부_길이_m')}`,3:`${v('FVM_피복률')} · ${v('FVM_이탈률')} · ${v('FVM_IoU')}`,4:`${v('SPH_피복률')} · ${v('SPH_이탈률')} · ${v('SPH_IoU')}`,
+  5:`${v('FVM_도달거리_m')} · ${v('SPH_도달거리_m')}`,6:`${v('FVM_최종_m3')} · ${v('SPH_최종_m3')}`,7:`${v('FVM_계산_s')} · ${v('SPH_계산_s')}`};
+ document.getElementById('sInfo').innerHTML='<table>'+rows.map((r,i)=>`<tr><th>${r[0]}</th><td>${val[i]??v(r[1])}</td></tr>`).join('')+'</table><p class="muted">물리 일치 기준: 판독 경계 피복률 0.6 이상, 측방 이탈률 0.5 이하. 물리 일치는 발생 확정 근거가 아닌 추가 판별 특성임.</p>';
+}
+// 2023 경보 트윈
+const POL=['B0','B1','B2','RL'],PC={B0:'#7f7f7f',B1:'#9467bd',B2:'#ff7f0e',RL:'#2ca02c'};
+Promise.all([J('rl_traces_2023.json'),J('rl_result.json')]).then(([tr,res])=>{
+ const sel=document.getElementById('wSg');Object.keys(tr).forEach(k=>sel.add(new Option(k,k)));
+ const T=tr[Object.keys(tr)[0]].time,sl=document.getElementById('wT');sl.max=T.length-1;sl.value=T.findIndex(t=>t.startsWith('2023-07-15 01'))||0;
+ const draw=()=>{const g=tr[sel.value],t=+sl.value;document.getElementById('wTime').textContent=g.time[t];
+  const yAl=POL.map((k,i)=>({x:g.time,y:g[k].map(v=>v?(i+1):null),mode:'markers',marker:{symbol:'line-ew-open',size:9,color:PC[k]},yaxis:'y3',name:k+' 경보'}));
+  const fl=g.fail.map(([s,tm])=>({x:[tm,tm],y:[0,1],mode:'lines',line:{color:'#c62828',dash:'dot'},yaxis:'y2',name:s,showlegend:false}));
+  Plotly.react('wPlot',[{x:g.time,y:g.r1,type:'bar',name:'시간 강우(mm)',marker:{color:'#6baed6'}},{x:g.time,y:g.p,yaxis:'y2',name:'발생 확률 p',line:{color:'#000'}},...yAl,...fl,
+   {x:[g.time[t],g.time[t]],y:[0,1],yaxis:'y2',mode:'lines',line:{color:'#1f5fbf',width:2},showlegend:false}],
+   {margin:{l:44,r:40,t:10,b:30},legend:{orientation:'h',y:-.18,font:{size:10.5}},xaxis:{range:['2023-07-13 12:00','2023-07-16 12:00']},
+    yaxis:{title:'mm/h',domain:[0,.45]},yaxis2:{overlaying:'y',side:'right',range:[0,1],title:'p'},yaxis3:{domain:[.55,1],tickvals:[1,2,3,4],ticktext:POL,range:[.5,4.5]}},{responsive:true,displaylogo:false});
+  Object.entries(tr).forEach(([k,v])=>{const p=v.p[t];sgFeat[k]&&sgFeat[k].setStyle({fillColor:`rgb(${255},${Math.round(255*(1-p))},${Math.round(255*(1-p))})`,fillOpacity:.15+.55*p})});
+ };
+ sel.onchange=draw;sl.oninput=draw;document.querySelector('nav button[data-t=t3]').addEventListener('click',()=>setTimeout(draw,50));
+ const o=res.test2023;document.getElementById('wTab').innerHTML='<h3>2023년 북부 4개 시군 평가(인명피해 11개소 관측 붕괴 시각)</h3><table><tr><th>정책</th><th>미대피 노출(11개소 중)</th><th>경보 시간(시군·시간)</th><th>신규 발령</th><th>총손실</th></tr>'+
+  POL.map(k=>`<tr><td>${k}</td><td>${o[k].miss.toFixed(2)}</td><td>${o[k].alert_h}</td><td>${o[k].starts}</td><td>${o[k].loss.toFixed(1)}</td></tr>`).join('')+'</table>'+
+  `<p class="muted">B0 권역 고정 기준 = 학습 사건 누적강우 상위 20 %(${res.R0_mm.toFixed(0)} mm), B2 확률 기준 = ${res.p_star.toFixed(2)}. 학습 사건 ${res.train_episodes}개(발생 ${res.train_pos}개), 2016~2022년 붕괴 시각은 발생 확률 증가분에 비례해 표집한 반합성 자료임. 소규모 예비 모의이며 정책 우열의 일반화에는 다수 사건 검증이 필요함.</p>`;
+});
+J('cl_result.json').then(r=>{const R=r.res,K=['S1','S2','S3','S4'],N={S1:'S1 고정(2016~2020)',S2:'S2 신규 연도만',S3:'S3 누적 일괄',S4:'S4 지속학습(리플레이+EWC)'};
+ document.getElementById('clTxt').innerHTML=`<p>경북 22개 시군 × 호우 사건(2016~2025년, ${r.info.n_rows}개 표본, 산림청 피해 기록 발생 ${r.info.pos_total}건)에서 강우 특성(사건 누적·최대 24시간·선행 7일·최대 시간 강우)으로 시군 발생 여부를 예측함. 2016~2020년 초기 학습, 2021·2022년 갱신, 2023년 사건은 학습 전 평가 자료로 고정함.</p>`+
+  '<table><tr><th>전략</th><th>2023 AUC(95% 신뢰구간)</th><th>2023 Brier</th><th>2016~2020 AUC(망각)</th></tr>'+K.map(k=>`<tr><td>${N[k]}</td><td>${R[k].auc23.toFixed(3)} (${R[k].ci23[0]}~${R[k].ci23[1]})</td><td>${R[k].brier23.toFixed(3)}</td><td>${R[k].auc_past.toFixed(3)}</td></tr>`).join('')+'</table>'+
+  '<p class="muted">시군·사건 단위 주소 기록에서는 전략 간 차이가 신뢰구간 안에 있어 판별되지 않음. 크라운 단위 인벤토리와 사면 단위 표본이 필요한 근거임.</p>';
+ Plotly.react('clPlot',[{type:'bar',x:K.map(k=>N[k]),y:K.map(k=>R[k].auc23),error_y:{type:'data',symmetric:false,array:K.map(k=>R[k].ci23[1]-R[k].auc23),arrayminus:K.map(k=>R[k].auc23-R[k].ci23[0])},marker:{color:'#4c78a8'}}],
+  {margin:{l:44,r:10,t:10,b:60},yaxis:{range:[.5,1],title:'2023 AUC'}},{responsive:true,displaylogo:false});});
+</script>
+</body>
+</html>
