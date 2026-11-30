@@ -55,7 +55,7 @@ select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;
 <div class="ctl"><label>3차원 표시 항목 <select id="sColor"><option value="fvm">FVM 최대 유동 심도</option><option value="sph">SPH 최대 유동 심도</option><option value="B">판독 경계</option></select></label></div>
 <div id="s3d" class="plot"></div><div id="sProf" class="plot s"></div><div id="sInfo"></div></section>
 <section id="t3"><h2>2023년 7월 호우 경보 예비 모의</h2>
-<p class="muted">발생 확률 p<sub>t</sub>는 2016~2022년 경북 시군·호우 사건 자료로 학습한 로지스틱 모형을 사건 시작 후 시간 누적 강우에 적용한 값임. 정책: B0 권역 고정 누적강우 기준, B1 확률 0.5 임계치, B2 비용 민감형, 강화학습: 안전 제약 없는 오프라인 강화학습(적합 Q 반복, 2016~2022년 학습), 강화학습(미대피 벌점 강화): 미대피 손실에 라그랑주 벌점(λ = 3000)을 둔 강화학습. 총손실 = 1,100 × 평균 미대피율 + 경보 시간 + 2 × 발령 횟수(대피 소요 2시간).</p>
+<p class="muted">발생 확률 p<sub>t</sub>는 2016~2022년 경북 시군·호우 사건 자료로 학습한 로지스틱 모형을 사건 시작 후 시간 누적 강우에 적용한 값임. 정책: B0 권역 고정 누적강우 기준, B1 확률 0.5 임계치, B2 비용 민감형, 강화학습: 안전 제약 없는 오프라인 강화학습(적합 Q 반복, 2016~2022년 학습), 강화학습(미대피 벌점 강화): 미대피 손실에 라그랑주 벌점(λ = 3000)을 둔 강화학습. 총손실 = 1,100 × 평균 미대피율 + 경보 시간 + 2 × 경보 개시 횟수(대피 소요 2시간).</p>
 <div class="ctl"><label>시군 <select id="wSg"></select></label><input id="wT" type="range" min="0" max="0" value="0"><span id="wTime" class="muted"></span></div>
 <div id="wPlot" class="plot"></div><div id="wTab"></div></section>
 <section id="t4"><h2>지속학습 예비 실험</h2><div id="clTxt"></div><div id="clPlot" class="plot s"></div></section>
@@ -135,7 +135,7 @@ Promise.all([J('rl_traces_2023.json'),J('rl_result.json')]).then(([tr,res])=>{
   Object.entries(tr).forEach(([k,v])=>{const p=v.p[t];sgFeat[k]&&sgFeat[k].setStyle({fillColor:`rgb(${255},${Math.round(255*(1-p))},${Math.round(255*(1-p))})`,fillOpacity:.15+.55*p})});
  };
  sel.onchange=draw;sl.oninput=draw;document.querySelector('nav button[data-t=t3]').addEventListener('click',()=>setTimeout(draw,50));
- const o=res.test2023;document.getElementById('wTab').innerHTML='<h3>2023년 북부 4개 시군 평가(인명피해 11개소 관측 붕괴 시각)</h3><table><tr><th>정책</th><th>평균 미대피율(11개소)</th><th>경보 시간(4개 시군 합, 시간)</th><th>발령 횟수</th><th>총손실</th></tr>'+
+ const o=res.test2023;document.getElementById('wTab').innerHTML='<h3>2023년 북부 4개 시군 평가(인명피해 11개소 관측 붕괴 시각)</h3><table><tr><th>정책</th><th>평균 미대피율(11개소)</th><th>경보 시간(4개 시군 합, 시간)</th><th>경보 개시 횟수</th><th>총손실</th></tr>'+
   POL.map(k=>`<tr><td>${PN[k]}</td><td>${(o[k].miss/11*100).toFixed(0)}%</td><td>${o[k].alert_h}</td><td>${o[k].starts}</td><td>${o[k].loss.toFixed(0)}</td></tr>`).join('')+'</table>'+
   `<p class="muted">B0 권역 고정 기준 = 학습 사건 누적강우 상위 20 %(${res.R0_mm.toFixed(0)} mm), B2 확률 기준 = ${res.p_star.toFixed(2)}. 학습 사건 ${res.train_episodes}개(발생 ${res.train_pos}개), 2016~2022년 붕괴 시각은 발생 확률 증가분에 비례해 표집한 반합성 자료임. 학습 사건 기준 미대피 5 % 이하 제약은 시험한 λ 범위에서 충족되지 않아 최대 λ를 적용함. 소규모 예비 모의이며 정책 우열의 일반화에는 다수 사건 검증이 필요함.</p>`;
 });
