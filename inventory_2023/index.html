@@ -41,8 +41,8 @@ select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;
 <h2>인벤토리 구축 단계(2023년 7월 9~19일 호우)</h2>
 <div class="steps">
 <div class="step" style="--c:#e8743b"><b id="n1">5,932</b>광역 탐지(Sentinel-2)<br><small>비교 영상 6.1~7.12·7.16~8.10 식생지수 감소 후보</small></div>
-<div class="step" style="--c:#4c78a8"><b id="n2">555</b>국지 탐지(정사영상 0.25 m 판독)<br><small>산사태 판독 경계 193개, 크라운 148개</small></div>
-<div class="step" style="--c:#7b4ea3"><b>187</b>물리해석 대상<br><small>인명피해 11개소 현장 경계 통합</small></div>
+<div class="step" style="--c:#4c78a8"><b id="n2">555</b>국지 탐지(정사영상 0.25 m 판독)<br><small>산사태 판독 경계 193개</small></div>
+<div class="step" style="--c:#7b4ea3"><b>187</b>물리해석 대상<br><small>인명피해 11개소 현장 경계 통합, 크라운(경계 최고 표고점) 187개</small></div>
 <div class="step" style="--c:#2ca02c"><b id="n4">179</b>예비 인벤토리(5 m DEM FVM·SPH)<br><small>토석류 158 · 사면붕괴 21 · 비산사태 6 · 판별 유보 2</small></div>
 </div>
 <h3>이용 방법</h3>
@@ -71,7 +71,7 @@ base["음영기복(Esri)"].addTo(map);
 const J=u=>fetch('data/'+u).then(r=>r.json());
 const ov={};const ctl=L.control.layers(base,ov,{collapsed:window.innerWidth<1400}).addTo(map);
 let sgLayer, sgFeat={};
-Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson'),J('boundaries193.geojson'),J('crowns.geojson'),
+Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson'),J('boundaries193.geojson'),J('crowns187.geojson'),
  J('sites187.geojson'),J('fvm_footprints.geojson'),J('sph_footprints.geojson'),J('geoprofiles.geojson'),J('casualty11.geojson')]).then(([sg,ca,oo,bd,cr,st,fv,sp,gp,cs])=>{
  sgLayer=L.geoJSON(sg,{style:{color:'#222',weight:2,fill:true,fillOpacity:0.05},onEachFeature:(f,l)=>{sgFeat[f.properties.name]=l;l.bindTooltip(f.properties.name,{permanent:true,direction:'center',className:''})}}).addTo(map);
  const fit=()=>{map.invalidateSize();map.fitBounds(sgLayer.getBounds(),{padding:[10,10]})};fit();setTimeout(fit,300);window.addEventListener('resize',()=>map.invalidateSize());
@@ -79,13 +79,13 @@ Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson')
  const L1=L.geoJSON(ca,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:2,weight:0,fillColor:f.properties.t=='7월 호우'?'#e8743b':'#aaa',fillOpacity:.8})});
  const L2=L.geoJSON(oo,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:3.5,weight:0,fillColor:f.properties.ls==1?'#d62728':'#4c78a8',fillOpacity:.9}),onEachFeature:(f,l)=>l.bindPopup('정사영상 판독: '+(f.properties.ls==1?'산사태':'비산사태')+'<br>'+(f.properties.why||''))});
  const L3=L.geoJSON(bd,{style:{color:'#ffd400',weight:1.5,fillOpacity:.15}});
- const L4=L.geoJSON(cr,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4,color:'#000',weight:1,fillColor:'#ff00ff',fillOpacity:1}),onEachFeature:(f,l)=>l.bindPopup('크라운 '+f.properties.no+' · 신뢰도 '+f.properties.conf)});
+ const L4=L.geoJSON(cr,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4,color:'#000',weight:1,fillColor:'#ff00ff',fillOpacity:1}),onEachFeature:(f,l)=>l.bindPopup('크라운 '+f.properties.sid+' · 표고 '+f.properties.z+' m(판독 경계 최고 표고점, 지오프로파일 시작점)')});
  const L5=L.geoJSON(fv,{style:{color:'#1f77b4',weight:1,fillOpacity:.35}});const L6=L.geoJSON(sp,{style:{color:'#d62728',weight:1,fillOpacity:.25}});
  const L7=L.geoJSON(gp,{style:{color:'#00e5ff',weight:2}});
  const L8=L.geoJSON(st,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5.5,color:'#fff',weight:1,fillColor:COL[f.properties.cls]||'#000',fillOpacity:1}),
    onEachFeature:(f,l)=>{l.bindTooltip(f.properties.sid+' · '+f.properties.cls);l.on('click',()=>openSite(f.properties.sid))}});
  const L9=L.geoJSON(cs,{pointToLayer:(f,ll)=>L.marker(ll,{icon:L.divIcon({html:'<div style="font-size:20px;color:#ffd400;text-shadow:0 0 2px #000">★</div>',className:'',iconSize:[20,20],iconAnchor:[10,12]})}).on('click',()=>openSite(f.properties.sid))});
- [[L1,'① 광역 탐지 후보 5,932'],[L2,'② 정사영상 판독 555'],[L3,'③ 산사태 판독 경계 193'],[L4,'③ 크라운 148'],[L7,'④ 지오프로파일(유하 경로)'],[L5,'⑤ FVM 영향 범위'],[L6,'⑤ SPH 영향 범위'],[L8,'⑥ 187개소 판별(예비 인벤토리)'],[L9,'인명피해 11개소']].forEach(([l,n])=>ctl.addOverlay(l,n));
+ [[L1,'① 광역 탐지 후보 5,932'],[L2,'② 정사영상 판독 555'],[L3,'③ 산사태 판독 경계 193'],[L4,'③ 크라운 187(판독 경계 최고 표고점)'],[L7,'④ 지오프로파일(유하 경로)'],[L5,'⑤ FVM 영향 범위'],[L6,'⑤ SPH 영향 범위'],[L8,'⑥ 187개소 판별(예비 인벤토리)'],[L9,'인명피해 11개소']].forEach(([l,n])=>ctl.addOverlay(l,n));
  L8.addTo(map);L9.addTo(map);
  const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COL).map(([k,c])=>`<i style="background:${c}"></i>${k}`).join('<br>')+'<br><span style="color:#d4a400">★</span> 인명피해 지점';return d};lg.addTo(map);
 });
