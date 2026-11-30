@@ -9,8 +9,8 @@
 | 단계 | 자료 | 개수 |
 |---|---|---|
 | ① 광역 탐지 | Sentinel-2 식생지수 감소 후보(비교 영상 2023.6.1~7.12, 7.16~8.10) | 5,932개소 |
-| ② 국지 탐지 | 0.25 m 정사영상 판독(산사태 193, 비산사태 362) | 555개소 |
-| ③ 경계·크라운 | 산사태 판독 경계, 크라운(판독 경계 내 최고 표고점 = 붕괴 시작부 상단, 지오프로파일 시작점) | 경계 193개, 크라운 187개 |
+| ② 국지 탐지 | 0.25 m 정사영상 판독(산사태·비산사태) | 555개소 |
+| ③ 경계·크라운 | 산사태 판독 경계, 크라운(판독 경계 내 최고 표고점 = 붕괴 시작부 상단, 지오프로파일 시작점) | 187개소(판독 176 · 인명피해 현장 11) |
 | ④ 지오프로파일 | 크라운에서 5 m DEM 최급경사 유하 경로 종단면 | 187개소 |
 | ⑤ 토석류 해석 | SlopeLab Debris_FV(FVM)·Debris_SPH 최대 유동 심도·영향 범위 | 187개소 |
 | ⑥ 예비 인벤토리 | 토석류 158, 사면붕괴 21(비산사태 6, 판별 유보 2 제외) | 179개소 |
@@ -20,7 +20,7 @@
 ## 자료 파일(`data/`)
 
 - `sigungu4.geojson` 4개 시군 경계, `candidates.geojson` 광역 탐지 후보(대표점), `ortho555.geojson` 정사영상 판독
-- `boundaries193.geojson` 판독 경계, `crowns187.geojson` 크라운(경계 최고 표고점), `sites187.geojson` 187개소 판별 결과와 FVM·SPH 지표
+- `boundaries.geojson` 판독 경계, `crowns187.geojson` 크라운(경계 최고 표고점), `sites187.geojson` 187개소 판별 결과와 FVM·SPH 지표
 - `fvm_footprints.geojson`·`sph_footprints.geojson` 최대 유동 심도 0.1 m 이상 범위, `geoprofiles.geojson` 유하 경로
 - `sites/<sid>.json` 지점별 3차원 지형(5 m DEM 축소), 판독 경계, FVM·SPH 최대 유동 심도, 지오프로파일
 - `cl_result.json` 지속학습 예비 실험, `rl_result.json`·`rl_traces_2023.json` 경보 예비 모의

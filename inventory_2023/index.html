@@ -41,8 +41,8 @@ select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;
 <h2>인벤토리 구축 단계(2023년 7월 9~19일 호우)</h2>
 <div class="steps">
 <div class="step" style="--c:#e8743b"><b id="n1">5,932</b>광역 탐지(Sentinel-2)<br><small>비교 영상 6.1~7.12·7.16~8.10 식생지수 감소 후보</small></div>
-<div class="step" style="--c:#4c78a8"><b id="n2">555</b>국지 탐지(정사영상 0.25 m 판독)<br><small>산사태 판독 경계 193개</small></div>
-<div class="step" style="--c:#7b4ea3"><b>187</b>물리해석 대상<br><small>인명피해 11개소 현장 경계 통합, 크라운(경계 최고 표고점) 187개</small></div>
+<div class="step" style="--c:#4c78a8"><b id="n2">555</b>국지 탐지(정사영상 0.25 m 판독)<br><small>산사태·비산사태 판독</small></div>
+<div class="step" style="--c:#7b4ea3"><b>187</b>물리해석 대상<br><small>판독 176 · 인명피해 현장 11</small></div>
 <div class="step" style="--c:#2ca02c"><b id="n4">179</b>예비 인벤토리(5 m DEM FVM·SPH)<br><small>토석류 158 · 사면붕괴 21 · 비산사태 6 · 판별 유보 2</small></div>
 </div>
 <h3>이용 방법</h3>
@@ -55,7 +55,7 @@ select,input[type=range]{font:inherit;font-size:12.5px}input[type=range]{flex:1;
 <div class="ctl"><label>3차원 표시 항목 <select id="sColor"><option value="fvm">FVM 최대 유동 심도</option><option value="sph">SPH 최대 유동 심도</option><option value="B">판독 경계</option></select></label></div>
 <div id="s3d" class="plot"></div><div id="sProf" class="plot s"></div><div id="sInfo"></div></section>
 <section id="t3"><h2>2023년 7월 호우 경보 예비 모의</h2>
-<p class="muted">발생 확률 p<sub>t</sub>는 2016~2022년 경북 시군·호우 사건 자료로 학습한 로지스틱 모형을 사건 시작 후 시간 누적 강우에 적용한 값임. 정책: B0 권역 고정 누적강우 기준, B1 확률 0.5 임계치, B2 비용 민감형, RL 안전 제약 없는 오프라인 강화학습(적합 Q 반복, 2016~2022 학습), SafeRL 미대피 손실에 라그랑주 벌점(λ = 3000)을 둔 강화학습. 손실 = 미대피 노출 × 100 + 경보 시간 + 신규 발령 × 2(대피 소요 2시간).</p>
+<p class="muted">발생 확률 p<sub>t</sub>는 2016~2022년 경북 시군·호우 사건 자료로 학습한 로지스틱 모형을 사건 시작 후 시간 누적 강우에 적용한 값임. 정책: B0 권역 고정 누적강우 기준, B1 확률 0.5 임계치, B2 비용 민감형, 강화학습: 안전 제약 없는 오프라인 강화학습(적합 Q 반복, 2016~2022년 학습), 강화학습(미대피 벌점 강화): 미대피 손실에 라그랑주 벌점(λ = 3000)을 둔 강화학습. 총손실 = 1,100 × 평균 미대피율 + 경보 시간 + 2 × 발령 횟수(대피 소요 2시간).</p>
 <div class="ctl"><label>시군 <select id="wSg"></select></label><input id="wT" type="range" min="0" max="0" value="0"><span id="wTime" class="muted"></span></div>
 <div id="wPlot" class="plot"></div><div id="wTab"></div></section>
 <section id="t4"><h2>지속학습 예비 실험</h2><div id="clTxt"></div><div id="clPlot" class="plot s"></div></section>
@@ -71,7 +71,7 @@ base["음영기복(Esri)"].addTo(map);
 const J=u=>fetch('data/'+u).then(r=>r.json());
 const ov={};const ctl=L.control.layers(base,ov,{collapsed:window.innerWidth<1400}).addTo(map);
 let sgLayer, sgFeat={};
-Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson'),J('boundaries193.geojson'),J('crowns187.geojson'),
+Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson'),J('boundaries.geojson'),J('crowns187.geojson'),
  J('sites187.geojson'),J('fvm_footprints.geojson'),J('sph_footprints.geojson'),J('geoprofiles.geojson'),J('casualty11.geojson')]).then(([sg,ca,oo,bd,cr,st,fv,sp,gp,cs])=>{
  sgLayer=L.geoJSON(sg,{style:{color:'#222',weight:2,fill:true,fillOpacity:0.05},onEachFeature:(f,l)=>{sgFeat[f.properties.name]=l;l.bindTooltip(f.properties.name,{permanent:true,direction:'center',className:''})}}).addTo(map);
  const fit=()=>{map.invalidateSize();map.fitBounds(sgLayer.getBounds(),{padding:[10,10]})};fit();setTimeout(fit,300);window.addEventListener('resize',()=>map.invalidateSize());
@@ -85,7 +85,7 @@ Promise.all([J('sigungu4.geojson'),J('candidates.geojson'),J('ortho555.geojson')
  const L8=L.geoJSON(st,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5.5,color:'#fff',weight:1,fillColor:COL[f.properties.cls]||'#000',fillOpacity:1}),
    onEachFeature:(f,l)=>{l.bindTooltip(f.properties.sid+' · '+f.properties.cls);l.on('click',()=>openSite(f.properties.sid))}});
  const L9=L.geoJSON(cs,{pointToLayer:(f,ll)=>L.marker(ll,{icon:L.divIcon({html:'<div style="font-size:20px;color:#ffd400;text-shadow:0 0 2px #000">★</div>',className:'',iconSize:[20,20],iconAnchor:[10,12]})}).on('click',()=>openSite(f.properties.sid))});
- [[L1,'① 광역 탐지 후보 5,932'],[L2,'② 정사영상 판독 555'],[L3,'③ 산사태 판독 경계 193'],[L4,'③ 크라운 187(판독 경계 최고 표고점)'],[L7,'④ 지오프로파일(유하 경로)'],[L5,'⑤ FVM 영향 범위'],[L6,'⑤ SPH 영향 범위'],[L8,'⑥ 187개소 판별(예비 인벤토리)'],[L9,'인명피해 11개소']].forEach(([l,n])=>ctl.addOverlay(l,n));
+ [[L1,'① 광역 탐지 후보 5,932'],[L2,'② 정사영상 판독 555'],[L3,'③ 산사태 판독 경계'],[L4,'③ 크라운 187(판독 경계 최고 표고점)'],[L7,'④ 지오프로파일(유하 경로)'],[L5,'⑤ FVM 영향 범위'],[L6,'⑤ SPH 영향 범위'],[L8,'⑥ 187개소 판별(예비 인벤토리)'],[L9,'인명피해 11개소']].forEach(([l,n])=>ctl.addOverlay(l,n));
  L8.addTo(map);L9.addTo(map);
  const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COL).map(([k,c])=>`<i style="background:${c}"></i>${k}`).join('<br>')+'<br><span style="color:#d4a400">★</span> 인명피해 지점';return d};lg.addTo(map);
 });
@@ -121,7 +121,7 @@ function drawSite(){const s=cur,key=document.getElementById('sColor').value,info
  document.getElementById('sInfo').innerHTML='<table>'+rows.map((r,i)=>`<tr><th>${r[0]}</th><td>${val[i]??v(r[1])}</td></tr>`).join('')+'</table><p class="muted">물리 일치 기준: 판독 경계 피복률 0.6 이상, 측방 이탈률 0.5 이하. 물리 일치는 발생 확정 근거가 아닌 추가 판별 특성임.</p>';
 }
 // 2023 경보 트윈
-const POL=['B0','B1','B2','RL','SafeRL'],PC={B0:'#7f7f7f',B1:'#9467bd',B2:'#ff7f0e',RL:'#2ca02c',SafeRL:'#1f5fbf'},PN={B0:'B0 권역 고정 기준',B1:'B1 확률 0.5',B2:'B2 비용 민감형',RL:'강화학습(제약 없음)',SafeRL:'강화학습(미대피 벌점)'};
+const POL=['B0','B1','B2','RL','SafeRL'],PC={B0:'#7f7f7f',B1:'#9467bd',B2:'#ff7f0e',RL:'#2ca02c',SafeRL:'#1f5fbf'},PN={B0:'B0 권역 고정 기준',B1:'B1 확률 0.5',B2:'B2 비용 민감형',RL:'강화학습',SafeRL:'강화학습(미대피 벌점 강화)'};
 Promise.all([J('rl_traces_2023.json'),J('rl_result.json')]).then(([tr,res])=>{
  const sel=document.getElementById('wSg');Object.keys(tr).forEach(k=>sel.add(new Option(k,k)));
  const T=tr[Object.keys(tr)[0]].time,sl=document.getElementById('wT');sl.max=T.length-1;sl.value=T.findIndex(t=>t.startsWith('2023-07-15 01'))||0;
@@ -135,8 +135,8 @@ Promise.all([J('rl_traces_2023.json'),J('rl_result.json')]).then(([tr,res])=>{
   Object.entries(tr).forEach(([k,v])=>{const p=v.p[t];sgFeat[k]&&sgFeat[k].setStyle({fillColor:`rgb(${255},${Math.round(255*(1-p))},${Math.round(255*(1-p))})`,fillOpacity:.15+.55*p})});
  };
  sel.onchange=draw;sl.oninput=draw;document.querySelector('nav button[data-t=t3]').addEventListener('click',()=>setTimeout(draw,50));
- const o=res.test2023;document.getElementById('wTab').innerHTML='<h3>2023년 북부 4개 시군 평가(인명피해 11개소 관측 붕괴 시각)</h3><table><tr><th>정책</th><th>미대피 노출(11개소 중)</th><th>경보 시간(시군·시간)</th><th>신규 발령</th><th>총손실</th></tr>'+
-  POL.map(k=>`<tr><td>${PN[k]}</td><td>${o[k].miss.toFixed(2)}</td><td>${o[k].alert_h}</td><td>${o[k].starts}</td><td>${o[k].loss.toFixed(1)}</td></tr>`).join('')+'</table>'+
+ const o=res.test2023;document.getElementById('wTab').innerHTML='<h3>2023년 북부 4개 시군 평가(인명피해 11개소 관측 붕괴 시각)</h3><table><tr><th>정책</th><th>평균 미대피율(11개소)</th><th>경보 시간(4개 시군 합, 시간)</th><th>발령 횟수</th><th>총손실</th></tr>'+
+  POL.map(k=>`<tr><td>${PN[k]}</td><td>${(o[k].miss/11*100).toFixed(0)}%</td><td>${o[k].alert_h}</td><td>${o[k].starts}</td><td>${o[k].loss.toFixed(0)}</td></tr>`).join('')+'</table>'+
   `<p class="muted">B0 권역 고정 기준 = 학습 사건 누적강우 상위 20 %(${res.R0_mm.toFixed(0)} mm), B2 확률 기준 = ${res.p_star.toFixed(2)}. 학습 사건 ${res.train_episodes}개(발생 ${res.train_pos}개), 2016~2022년 붕괴 시각은 발생 확률 증가분에 비례해 표집한 반합성 자료임. 학습 사건 기준 미대피 5 % 이하 제약은 시험한 λ 범위에서 충족되지 않아 최대 λ를 적용함. 소규모 예비 모의이며 정책 우열의 일반화에는 다수 사건 검증이 필요함.</p>`;
 });
 J('cl_result.json').then(r=>{const R=r.res,K=['S1','S2','S3','S4'],N={S1:'S1 고정(2016~2020)',S2:'S2 신규 연도 재학습',S3:'S3 누적 일괄 재학습',S4:'S4 지속학습(리플레이+EWC)'};
