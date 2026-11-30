@@ -33,6 +33,56 @@
    "alert_h": 71,
    "starts": 14,
    "loss": 449.0
+  },
+  "SafeRL": {
+   "miss": 0.0,
+   "alert_h": 287,
+   "starts": 69,
+   "loss": 425.0
+  }
+ },
+ "safe": {
+  "lambda_chosen": 3000,
+  "constraint": "학습 사건 미대피 노출 비율 ≤ 5 %",
+  "sweep": {
+   "100": {
+    "mean_loss": 5.296666666666667,
+    "miss_rate": 0.6052631578947368,
+    "alert_h": 287
+   },
+   "300": {
+    "mean_loss": 8.366666666666667,
+    "miss_rate": 0.5526315789473685,
+    "alert_h": 1064
+   },
+   "1000": {
+    "mean_loss": 9.66,
+    "miss_rate": 0.5263157894736842,
+    "alert_h": 1174
+   },
+   "3000": {
+    "mean_loss": 12.45,
+    "miss_rate": 0.5,
+    "alert_h": 1685
+   }
+  },
+  "insample_base": {
+   "B0": {
+    "mean_loss": 9.9,
+    "miss_rate": 0.8421052631578947,
+    "alert_h": 1212
+   },
+   "B2": {
+    "mean_loss": 6.85,
+    "miss_rate": 1.0,
+    "alert_h": 133
+   }
+  },
+  "test2023": {
+   "miss": 0.0,
+   "alert_h": 287,
+   "starts": 69,
+   "loss": 425.0
   }
  }
 }
